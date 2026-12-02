@@ -1,0 +1,9 @@
+dataset,mode,flag,sin2,R_obs,qualifies_P3,samples,frac_R_above,frac_zeta_sup_mean_reach,frac_zeta_sup_diag_reach,frac_N_zeta_sup_reach,frac_peripheral,null_R_mean,null_R_sd,fallback_samples
+senate-bills,triadic,peripheral,0.99889,0.28763,False,100,0.17,0.06,0.11,1,1,0.277983,0.0243395,0
+senate-bills,both,peripheral,0.99889,0.28763,False,100,0.35,0.06,0.12,1,1,0.291093,0.0460489,0
+house-bills,triadic,peripheral,0.981249,0.988564,False,100,0.01,1,0.5,1,1,0.734855,0.0759177,0
+house-bills,both,peripheral,0.981249,0.988564,False,99,0.020202,1,0.545455,1,1,0.415528,0.150573,2
+tags-math-sx,triadic,peripheral,0.999909,0.0799244,False,100,0.12,0.13,1,1,1,0.0556759,0.0335284,100
+tags-math-sx,both,peripheral,0.999909,0.0799244,False,94,0.734043,0.117021,1,1,1,0.17508,0.11858,94
+cs-cocitations,triadic,peripheral,0.563309,0.378925,False,100,1,0,0.67,1,1,1.04144,0.0761913,14
+cs-cocitations,both,peripheral,0.563309,0.378925,False,100,1,0.02,0.78,1,1,0.712166,0.103864,33

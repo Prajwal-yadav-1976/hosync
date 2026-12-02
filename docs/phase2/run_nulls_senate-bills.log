@@ -1,0 +1,25 @@
+nohup: ignoring input
+senate-bills triadic 10/100 1s
+senate-bills triadic 20/100 2s
+senate-bills triadic 30/100 2s
+senate-bills triadic 40/100 2s
+senate-bills triadic 50/100 2s
+senate-bills triadic 60/100 1s
+senate-bills triadic 70/100 1s
+senate-bills triadic 80/100 1s
+senate-bills triadic 90/100 1s
+senate-bills triadic 100/100 2s
+senate-bills triadic disconnected 0 failed 0
+senate-bills both 10/100 1s
+senate-bills both 20/100 2s
+senate-bills both 30/100 1s
+senate-bills both 40/100 2s
+senate-bills both 50/100 2s
+senate-bills both 60/100 1s
+senate-bills both 70/100 2s
+senate-bills both 80/100 1s
+senate-bills both 90/100 2s
+senate-bills both 100/100 2s
+senate-bills both disconnected 0 failed 0
+senate-bills saved docs/phase2/nulls_new_senate-bills.csv
+done in 311s; outputs in docs/phase2

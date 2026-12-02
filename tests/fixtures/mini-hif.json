@@ -1,0 +1,1 @@
+{"network-type": "undirected", "metadata": {"name": "mini"}, "incidences": [{"edge": "0", "node": 1}, {"edge": "0", "node": 2}, {"edge": "1", "node": 2}, {"edge": "1", "node": 3}, {"edge": "1", "node": 4}, {"edge": "2", "node": 1}, {"edge": "2", "node": 2}]}

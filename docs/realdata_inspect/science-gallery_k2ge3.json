@@ -1,0 +1,211 @@
+{
+  "n_nodes": 218,
+  "n_edges": 1522,
+  "n_triangles": 653,
+  "components_pairwise": 1,
+  "components_triadic": 1,
+  "sign_table_mean_norm": {
+    "A+B+": 113,
+    "A+B-": 63,
+    "A-B+": 42,
+    "A-B-": 0,
+    "agree_fraction": 0.518348623853211
+  },
+  "sign_table_random_walk": {
+    "A+B+": 43,
+    "A+B-": 70,
+    "A-B+": 0,
+    "A-B-": 105,
+    "agree_fraction": 0.6788990825688074
+  },
+  "splits": {
+    "v2_A": {
+      "sizes": [
+        176,
+        42
+      ],
+      "participation_number": 15.257299551019608,
+      "modularity_in_pairwise": 0.17302925468080077,
+      "modularity_in_triadic": 0.218437645025733
+    },
+    "v2_B": {
+      "sizes": [
+        155,
+        63
+      ],
+      "participation_number": 50.82532182024865,
+      "modularity_in_pairwise": 0.3317439274348539,
+      "modularity_in_triadic": 0.39820454071091366
+    },
+    "rw_v2_A": {
+      "sizes": [
+        113,
+        105
+      ],
+      "participation_number": 17.152765737420193,
+      "modularity_in_pairwise": 0.44174533474006294,
+      "modularity_in_triadic": 0.4433172011952009
+    },
+    "rw_v2_B": {
+      "sizes": [
+        175,
+        43
+      ],
+      "participation_number": 41.52951230083483,
+      "modularity_in_pairwise": 0.23338559644702922,
+      "modularity_in_triadic": 0.2543958187249018
+    }
+  },
+  "louvain_pairwise": {
+    "n_communities": 7,
+    "sizes": [
+      42,
+      41,
+      33,
+      31,
+      31,
+      30,
+      10
+    ],
+    "modularity": 0.7166919780149571
+  },
+  "louvain_triadic": {
+    "n_communities": 14,
+    "sizes": [
+      29,
+      26,
+      25,
+      19,
+      19,
+      15,
+      14,
+      14,
+      12,
+      12,
+      11,
+      11
+    ],
+    "modularity": 0.8156780097147209
+  },
+  "nmi_louvain_pairwise_vs_triadic": 0.7801102638332013,
+  "nmi_sign_v2A_vs_louvain_pairwise": 0.39537848374375656,
+  "nmi_sign_v2B_vs_louvain_triadic": 0.3539443744015783,
+  "nmi_sign_v2A_vs_sign_v2B": 0.1368506628436249,
+  "minority_sides_in_louvain_pairwise": {
+    "v2_A": {
+      "minority_size": 42,
+      "per_community": [
+        {
+          "community": 3,
+          "members_in_side": 31,
+          "community_size": 31
+        },
+        {
+          "community": 6,
+          "members_in_side": 10,
+          "community_size": 10
+        },
+        {
+          "community": 4,
+          "members_in_side": 1,
+          "community_size": 31
+        }
+      ]
+    },
+    "v2_B": {
+      "minority_size": 63,
+      "per_community": [
+        {
+          "community": 1,
+          "members_in_side": 41,
+          "community_size": 41
+        },
+        {
+          "community": 2,
+          "members_in_side": 21,
+          "community_size": 33
+        },
+        {
+          "community": 0,
+          "members_in_side": 1,
+          "community_size": 42
+        }
+      ]
+    },
+    "minority_sides_overlap": 0
+  },
+  "minority_sides_in_louvain_triadic": {
+    "v2_A": {
+      "minority_size": 42,
+      "per_community": [
+        {
+          "community": 5,
+          "members_in_side": 15,
+          "community_size": 15
+        },
+        {
+          "community": 6,
+          "members_in_side": 14,
+          "community_size": 14
+        },
+        {
+          "community": 12,
+          "members_in_side": 5,
+          "community_size": 6
+        },
+        {
+          "community": 8,
+          "members_in_side": 5,
+          "community_size": 12
+        },
+        {
+          "community": 0,
+          "members_in_side": 3,
+          "community_size": 29
+        }
+      ]
+    },
+    "v2_B": {
+      "minority_size": 63,
+      "per_community": [
+        {
+          "community": 4,
+          "members_in_side": 19,
+          "community_size": 19
+        },
+        {
+          "community": 3,
+          "members_in_side": 19,
+          "community_size": 19
+        },
+        {
+          "community": 11,
+          "members_in_side": 11,
+          "community_size": 11
+        },
+        {
+          "community": 10,
+          "members_in_side": 11,
+          "community_size": 11
+        },
+        {
+          "community": 7,
+          "members_in_side": 2,
+          "community_size": 14
+        },
+        {
+          "community": 2,
+          "members_in_side": 1,
+          "community_size": 25
+        }
+      ]
+    },
+    "minority_sides_overlap": 0
+  },
+  "time_key": "timestamp",
+  "node_attribute_keys": [],
+  "times_by_sign_v2A": {},
+  "times_by_sign_v2B": {},
+  "times_by_louvain_pairwise": {},
+  "times_by_louvain_triadic": {}
+}

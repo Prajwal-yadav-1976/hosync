@@ -1,0 +1,1040 @@
+\documentclass[aps,pre,reprint,superscriptaddress,amsmath,amssymb,longbibliography]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\graphicspath{{../figures/final/}}
+
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\Lsym}{L_{\mathrm{sym}}}
+\newcommand{\arq}{\alpha_{\mathrm{rq}}}
+
+
+\begin{document}
+
+\title{Cross-order community alignment controls when group interactions speed up diffusion}
+
+\author{Prajwal Yadav}
+\email{prajwal\_20241176@students.iisertirupati.ac.in}
+\affiliation{Department of Physics, Indian Institute of Science Education and Research (IISER) Tirupati, Tirupati 517619, Andhra Pradesh, India}
+
+\date{\today}
+
+\begin{abstract}
+Diffusion on hypergraphs, and the linear stability of synchronization on them, are governed by
+multiorder Laplacians that mix pairwise and higher-order interactions. Such a mixture is formally a
+weighted two-layer multiplex. Its spectral gap is never below the weighted mean of the layer gaps. We
+ask which structure decides how far above it lies, and when the mixture relaxes faster than either
+order alone. A two-block hypergraph stochastic block model with exact degrees shows two regimes. When
+pairwise and triadic interactions share their communities, the non-additive residual is largest when
+the triadic layer has no community structure. It falls by $78\%$ to $93\%$ as the cross-order
+alignment $\alpha$ grows. Its initial slope in the mixing weight is linear in $\alpha$, with a zero
+that we derive with no fitted parameter, and its maximum follows the same line at three system sizes
+whenever the pairwise communities are strong. The triadic layer's own communities become detectable at
+$\alpha_c=[1+\sqrt{(k_2-1)/2}]/k_2$. This threshold comes from a two-type non-backtracking argument that
+extends to hyperedges of any size and does not depend on the number of blocks. Finite-size data up to
+$N=16128$ agree with it for triangles, four-node hyperedges and three blocks, and they exclude the
+threshold of a pairwise graph with the same projected degrees. The triangles also decide
+superdiffusion. At triadic degree $8$ every hypergraph realization relaxes faster than either order
+alone under both normalizations, while no realization of the projected-degree graph does so under the
+mean normalization. When the orders' communities are misaligned, the mixture relaxes faster than
+either order alone under both normalizations once a fraction of $0.05$ to $0.20$ of the nodes,
+depending on $\alpha$, has changed block. The residual then grows roughly in proportion to $\sin^2$ of
+the angle between the orders' slowest modes, and the eigenratio $\lambda_N/\lambda_2$ that governs
+oscillators with a bounded stability region drops below that of either order. All extrema over the
+mixing weight are exact. With heterogeneous degrees, mean-normalized slow modes are trapped on
+low-degree nodes. A random-walk normalized mixture with an exact zero mode removes the trapping and
+recovers the misalignment gain, fully when the two orders' degrees are correlated and in part when they
+are independent. In thirteen empirical hypergraphs, mostly of face-to-face contacts, most apparent
+speed-ups are carried by weakly attached nodes. Speed-ups on extended modes are rare, as expected when
+the orders share their communities. Where they occur they depend on the operator, and degree-preserving
+null models do not single them out. A pre-registered test on four non-contact hypergraphs was
+inconclusive, because in every setting their mean-normalized slow modes are trapped on weakly attached
+nodes.
+\end{abstract}
+
+\maketitle
+
+%===============================================================
+\section{Introduction}
+%===============================================================
+
+
+Many interacting systems are organized in groups rather than pairs. A growing body of work represents
+them as hypergraphs or simplicial complexes~\cite{Battiston2020}. For diffusion, and for the linear
+stability of synchronization, the relevant object is a Laplacian that combines the interaction orders.
+Lucas, Cencetti and Battiston introduced a multiorder Laplacian whose spectrum determines the stability
+of the synchronized state~\cite{Lucas2020}. Its second-smallest eigenvalue sets the slowest relaxation
+rate.
+
+In multiplex networks each layer carries its own pairwise links, and coupling the layers can make
+diffusion faster than in any single layer. This regime is called
+superdiffusion~\cite{Gomez2013,SoleRibalta2013}. Cencetti and Battiston defined a superdiffusion index
+from the supra-Laplacian and analyzed how the overlap between layers governs the
+speed-up~\cite{CencettiBattiston2019}. Serrano, G\'omez-Garde\~nes and Andrade showed that maximizing
+the structural dissimilarity between pairwise layers maximizes $\lambda_2$ and accelerates
+diffusion~\cite{Serrano2017}. For higher-order interactions, Zhang, Lucas and Battiston compared random
+hypergraphs without community structure with simplicial complexes. In a simplicial complex, downward
+closure makes the triadic degrees more heterogeneous and correlates degrees positively across orders,
+and they showed how this shapes the eigenratio $\lambda_N/\lambda_2$ of the multiorder
+Laplacian~\cite{ZhangLucasBattiston2023}.
+
+The connection to multiplexes is exact, and we use it. The triadic Laplacian of Ref.~\cite{Lucas2020}
+is the Laplacian of the weighted clique projection of the triangles. The multiorder Laplacian is
+therefore the Laplacian of a two-layer weighted multiplex in the limit of strong interlayer
+coupling~\cite{Gomez2013,CencettiBattiston2019}, and the fact that mixing never pushes the gap below
+the weighted mean of the layer gaps is elementary linear algebra. Two things are not inherited from
+pairwise multiplexes. First, the projected edges of the triadic layer come bundled in triangles. This
+bundling decides where the triadic layer's own communities become visible. A pairwise graph with the
+same projected degrees, but without the bundling, has its transition elsewhere, and the finite-size
+data select the hypergraph prediction (Sec.~\ref{sec:threshold}). That graph also misjudges
+superdiffusion. At triadic degree $8$ it predicts, and shows, the opposite verdict to the hypergraph
+under the mean normalization (Sec.~\ref{sec:shared}). Second, the structural variable we vary is a
+mesoscale one, the alignment of community structure across interaction orders at fixed degrees, and
+the degree-based results above do not address it. The open question is which structural property
+decides whether pairwise and group interactions acting on the same nodes relax faster together than
+apart, and by how much.
+
+Here we show that the controlling property is the alignment of community structure across
+interaction orders, which enters through the angle between the orders' slowest modes. We first split
+the multiorder spectral gap into an additive part and a non-additive residual $R\ge0$, and relate $R$
+exactly to the superdiffusion index. We compute suprema over the mixing weight without a grid, and this
+reduces the usual budget and normalization conventions to two normalizations. In a hypergraph
+stochastic block model with exact degrees we then derive a closed-form detectability threshold for the
+triadic layer, $\alpha_c=[1+\sqrt{(k_2-1)/2}]/k_2$. It extends to hyperedges of any size and does not
+depend on the number of blocks, and the finite-size data distinguish it from the Poisson, binomial and
+projected-graph forms. With shared communities, $R$ is largest for an unstructured triadic layer and
+decays linearly in the alignment. We derive the initial slope of this decay, including its zero, with
+no fitted parameter. The linear decay holds at three system sizes and whenever the pairwise
+communities are strong. When the orders' communities are misaligned beyond an $\alpha$-dependent
+fraction of exchanged nodes, the mixture is superdiffusive under both normalizations. There $R$ is
+proportional to $\sin^2$ of the angle between the orders' Fiedler vectors and is bounded by a
+four-dimensional Ritz problem, and the eigenratio $\lambda_N/\lambda_2$ is lower than for either order
+from the smallest misalignment tested. The results are robust to degree heterogeneity when the
+random-walk normalized mixture is used, which keeps an exact zero mode for every degree sequence.
+Finally, we screen thirteen empirical hypergraphs (Table~\ref{tab:empirical}). Superdiffusion on
+extended modes is rare there and depends on the operator, and null models test the predictions of the
+planted model. A pre-registered test on four further, non-contact hypergraphs completes the screen.
+
+All our statements are linear. The gap $\lambda_2$ of the multiorder Laplacian is the relaxation rate
+of diffusion. It is also the decay rate of small perturbations of the synchronized state of identical
+phase oscillators with the couplings of Ref.~\cite{Lucas2020}, whose stability region is unbounded.
+For oscillators with a bounded stability region the eigenratio $\lambda_N/\lambda_2$ matters as
+well~\cite{BarahonaPecora2002,Gambuzza2021,ZhangLucasBattiston2023}, and we compute it for the planted
+model (Sec.~\ref{sec:eigenratio}). The spectrum does not determine nonlinear properties such as basins
+of attraction, and we do not study them.
+
+%===============================================================
+\section{Model and observables}
+\label{sec:model}
+%===============================================================
+
+\subsection{Hypergraph stochastic block model with exact degrees}
+
+We take $N$ nodes in two equal blocks. Each node $i$ has exactly $k_1$ pairwise edges, of which
+$k_{1,\mathrm{in}}$ come from a matching inside its block and the rest from one global matching, and
+exactly $k_2$ triangles. A fraction $\alpha$ of the triangles of each node (rounded to
+$\lfloor\alpha k_2\rfloor$ or $\lceil\alpha k_2\rceil$) are drawn from a matching inside its triadic
+block; the rest come from one global matching of all remaining stubs. Repeated or degenerate hyperedges
+are removed by switches that keep every count exact. The triadic blocks either coincide with the
+pairwise blocks (shared partition) or are obtained from them by exchanging a fraction $p$ of nodes
+(misaligned partition). Unless stated otherwise $k_1=10$ and $k_{1,\mathrm{in}}=9$, so the pairwise
+communities are strong; Secs.~\ref{sec:shared} and \ref{sec:misaligned} also vary $N$, $k_1$ and
+$k_{1,\mathrm{in}}$. Fixing degrees isolates community structure from degree effects; heterogeneous
+degrees are treated in Sec.~\ref{sec:hetero}. We write $\alpha$ for this cross-order block parameter; it
+differs from the coupling attenuation of mean-field models that share the symbol.
+
+\subsection{Multiorder Laplacian}
+
+The pairwise Laplacian is $L_1=K_1-A_1$. Following Ref.~\cite{Lucas2020}, the triadic Laplacian is
+$L_2=2K_2-A_2$, with $(A_2)_{ij}$ the number of triangles containing $i$ and $j$ and $K_2$ the diagonal
+matrix of triangle counts; $L_2$ is the Laplacian of the weighted clique projection of the triangles.
+With the mean-normalized layers $A=L_1/\bar k_1$ and $B=L_2/\bar k_2$, the multiorder Laplacian at
+triadic weight $s\in[0,1]$ is
+\begin{equation}
+L(s)=(1-s)A+sB .
+\label{eq:Ls}
+\end{equation}
+Formally $L(1/2)$ is the strong-coupling limit of a duplex whose two layers are the two interaction
+orders: there the gap of the supra-Laplacian tends to that of the average of the layer
+Laplacians~\cite{Gomez2013,CencettiBattiston2019}. Other values of $s$ weight the two layers unequally.
+Two further choices are common. The \emph{normalization} uses $B=L_2/\bar k_2$ (``mean'') or
+$B=L_2/(2\bar k_2)$ (``diag'', unit diagonal for homogeneous degrees), and the \emph{budget} fixes either
+the coupling strengths or the total drive. Up to a positive factor every combination is the convex
+combination $(1-t)A+tB$ at a weight $t(s)$ that maps $(0,1)$ onto itself (Appendix~\ref{app:conventions}).
+
+\subsection{Non-additivity and superdiffusion}
+
+Let $\lambda_2(\cdot)$ denote the second-smallest eigenvalue. Both layers are connected in everything
+that follows, so $\lambda_2>0$. We define the non-additive residual
+\begin{equation}
+R(s)=\frac{\lambda_2(L(s))-(1-s)\lambda_2(A)-s\lambda_2(B)}{(1-s)\lambda_2(A)+s\lambda_2(B)}
+\label{eq:R}
+\end{equation}
+and the superdiffusion index
+\begin{equation}
+\zeta(s)=\frac{\lambda_2(L(s))}{\max[\lambda_2(A),\lambda_2(B)]}-1 ,
+\label{eq:zeta}
+\end{equation}
+which at $s=1/2$ is the index of Ref.~\cite{CencettiBattiston2019} in that limit.
+Because $A\mathbf1=B\mathbf1=0$, $\lambda_2(L(s))$ is the minimum of the Rayleigh quotient of $L(s)$ on
+$\mathbf1^\perp$ (Courant--Fischer), and the minimum of a sum is at least the sum of the minima. So
+$R(s)\ge0$ for every hypergraph, with equality for $0<s<1$ iff the $\lambda_2$-eigenspaces of $A$ and
+$B$ intersect. This is elementary; $R$ is the observable we study, not a result. Superdiffusion,
+$\zeta>0$, means that the mixture relaxes faster than either order alone. The two are related by
+\begin{equation}
+1+\zeta(s)=[1+R(s)]\,\frac{(1-s)\lambda_2(A)+s\lambda_2(B)}{\max[\lambda_2(A),\lambda_2(B)]},
+\label{eq:Rzeta}
+\end{equation}
+so $\zeta\le R$, with equality when the two layer gaps are equal. $\zeta>0$ requires the non-additive
+gain to exceed the imbalance of the gaps, and that imbalance depends on the normalization.
+
+\emph{Suprema over $s$.} Because every convention is $L(t)$ at a weight $t(s)$ that maps $(0,1)$ onto
+itself, $\sup_sR$ is the same number in all conventions, and $\sup_s\zeta$ depends only on the
+normalization, not on the budget (Appendix~\ref{app:conventions}). We therefore report $\sup_sR$ and
+$\sup_s\zeta$ under the mean and diag normalizations, and claim superdiffusion only when
+$\sup_s\zeta>0$ under both. $\lambda_2(L(t))$ is concave in $t$, so $R$ and $\zeta$ are quasi-concave and
+unimodal; we compute their suprema exactly by a bounded one-dimensional search, and decide the sign of
+$\sup_s\zeta$ by the endpoint test of Appendix~\ref{app:conventions}, which every run stores.
+
+%===============================================================
+\section{Theory}
+%===============================================================
+
+\subsection{Cell picture of the residual}
+\label{sec:cells}
+
+Let $v_A$ and $v_B$ be the Fiedler vectors of $A$ and $B$. The sign patterns of $(v_A,v_B)$ cut the
+nodes into at most four cells. Restricting the Rayleigh quotient of $L(s)$ to a trial subspace
+$\mathcal S\perp\mathbf1$ gives an upper bound $\lambda_2(L(s))\le\min_{x\in\mathcal S}x^\top L(s)x/x^\top x$,
+hence upper bounds on $R$ and $\zeta$. For the planted model the cells are the four intersections of
+the pairwise and triadic blocks, and $\mathcal S$ is spanned by their centered indicators. In the
+$1056$ misaligned instances of Sec.~\ref{sec:misaligned} the supremum of this bound over $s$ is never
+below $\sup_sR$ (smallest gap $0.047$) and exceeds it by $14\%$ to $39\%$ on average, depending on
+$(\alpha,k_2)$. It is an upper bound, not a prediction, but the two are linearly related: the
+least-squares line of $\sup_sR$ against the bound has slope $0.83$ to $0.96$, intercept $-0.05$ to
+$+0.10$ and coefficient of determination $0.994$ to $0.9994$ within each $(\alpha,k_2)$, and slope
+$0.91$ with coefficient of determination $0.998$ over all instances. Used as a predictor without any
+fitted parameter, the bound has coefficient of determination $0.81$ to $0.98$ ($0.97$ pooled). Flat
+cells assume modes that are uniform on each cell, as in the planted model; on empirical data the modes
+sit inside communities, and flat cells fail (Sec.~\ref{sec:empirical}).
+
+\subsection{Detectability threshold of the triadic layer}
+\label{sec:threshold}
+
+With exact degrees $B=2I-A_2/k_2$, so the Fiedler vector of $B$ is the second eigenvector of $A_2$.
+For a $3$-uniform hypergraph with degree matrix $D$, the non-backtracking operator on oriented
+hyperedges has, up to trivial eigenvalues, the spectrum of
+$\begin{pmatrix}0&D-I\\-2I&A_2-I\end{pmatrix}$~\cite{StephanZhu2022,Storm2006}. For $D=k_2I$ each
+eigenvalue $\lambda$ of $A_2$ yields two non-backtracking eigenvalues $\eta$ with
+\begin{equation}
+\lambda=1+\eta+\rho/\eta,\qquad \rho=2(k_2-1),
+\label{eq:ib}
+\end{equation}
+and the bulk of random regular hypergraphs ends at $1+2\sqrt\rho$~\cite{DumitriuZhu2021}.
+
+A non-backtracking walk that enters a node through an in-block triangle has one in-block triangle
+fewer to continue on. Treating arrival through in-block and global triangles as two walker types on
+the local hypertree, only in-block children carry the parent's block sign, and the signed growth
+rate is
+\begin{equation}
+\eta=2\left(\frac{\avg{m^2}}{\avg{m}}-1\right),
+\label{eq:eta}
+\end{equation}
+the mean excess in-block degree, with $m_i$ the in-block triangle count
+(Appendix~\ref{app:branching}). The block mode leaves the bulk when $\eta^2>\rho$. For $m=\alpha k_2$,
+\begin{equation}
+\alpha_c=\frac{1+\sqrt{(k_2-1)/2}}{k_2}=\frac{1}{\sqrt{2k_2}}+\frac1{k_2}+O(k_2^{-3/2}).
+\label{eq:alphac}
+\end{equation}
+Equation~\eqref{eq:eta} holds for any distribution of $m$: Poisson in-block degrees give
+$\avg{m^2}/\avg m-1=\avg m$ and the Kesten--Stigum point
+$\alpha_c=1/\sqrt{2k_2}$~\cite{Angelini2015,StephanZhu2022,GuPolyanskiy2023}, and independent hyperedge
+types give $\eta=2\alpha(k_2-1)$ and $\alpha_c=1/\sqrt{2(k_2-1)}$. The extra $1/k_2$ in
+Eq.~\eqref{eq:alphac} is the depletion term of an ensemble that fixes every node's in-block degree, as
+configuration models fix observed degrees; with heterogeneous degrees the same expression holds with
+$k_2$ replaced by the size-biased mean degree (Sec.~\ref{sec:hetero}).
+
+The triangles matter here, not only the projected degrees. A pairwise graph with the same projected
+degrees but without triangle bundling, with $2m_i$ in-block and $2(k_2-m_i)$ global neighbours drawn by
+stub matching, has $\eta=2\alpha k_2-1$
+and $\rho=2k_2-1$ in the same construction, so its block mode separates at
+\begin{equation}
+\alpha_g=\frac{1+\sqrt{2k_2-1}}{2k_2},
+\label{eq:alphag}
+\end{equation}
+which lies $0.019$ to $0.10$ below $\alpha_c$ for $k_2=4$ to $25$. A direct simulation of both ensembles
+at the same $(N,k_2,\alpha)$ and with the same rounded in-block counts confirms the difference
+[Fig.~\ref{fig:threshold}(c); $N=8064$, four realizations]: at $\alpha=\alpha_c-0.02$ the squared overlap
+of the slow mode with the block vector is $0.05$ to $0.55$ for the graph and $0.008$ to $0.09$ for the
+hypergraph, and for $k_2\le9$ at $\alpha_c-0.04$ it is $0.17$ to $0.41$ against at most $0.02$. Replacing
+the triangles by a pairwise graph with the same projected degrees thus predicts the wrong transition.
+
+Applied to equitable regular graphs, the same two-type construction yields an exact eigenvector and
+reproduces the known threshold
+$(d_1-d_2)^2>4(d_1+d_2-1)$~\cite{NewmanMartin2014,Brito2016,Barucca2017,ZhuZhu2023}. Our construction is
+not equitable, and its block mode genuinely delocalizes below $\alpha_c$. For a Poisson hypergraph
+block model with hyperedges of several sizes, an optimally weighted non-backtracking operator achieves
+weak recovery down to the summed Kesten--Stigum threshold, at which the signal-to-noise ratios of the
+sizes add up to one~\cite{Fernandez2026}. That result concerns recovery from the union of all orders.
+Our object is different: the algebraic connectivity of the symmetric multiorder Laplacian $L(s)$ on
+exact-degree hypergraphs, where each layer's own spectral transition decides which mode is slowest.
+In the main model the pairwise layer alone is far above its own threshold ($\eta_1^2=(k_{1,\mathrm{in}}-1)^2=64$ against $\rho_1=k_1-1=9$), so the union of the two layers is always
+detectable; $\alpha_c$ is the threshold of the triadic layer alone, which is what decides the Fiedler
+vector of $B$ and, through it, the regimes of Sec.~\ref{sec:shared}.
+
+Equation~\eqref{eq:alphac} is a heuristic: the step from the hypertree to the finite hypergraph,
+Eq.~\eqref{eq:eta}, is not proven for this ensemble. Three finite-size checks support it
+(Fig.~\ref{fig:threshold}; $N=1008$ to $16128$; $\alpha$ within $\pm0.10$ of $\alpha_c$ in steps of
+$0.02$, and from $\alpha_c-0.04$ to $\alpha_c+0.06$ in steps of $0.005$). First, the squared overlap of
+$v_B$ with the block vector follows the hypertree formula of Appendix~\ref{app:branching}: its
+root-mean-square deviation above threshold falls from $0.07$--$0.09$ at $N=1008$ to $0.02$--$0.03$ at
+$N=16128$ on the coarse grid. Second, on the fine grid the point at which the unsquared overlap
+$|\langle v_B,u\rangle|$ reaches $1/2$ (squared overlap $1/4$) stays $0.006$ to $0.022$ above $\alpha_c$ at $N=16128$. This is not a finite-size shift: the formula
+places that point $0.007$ to $0.020$ above $\alpha_c$, and the measured values agree with it within
+$-0.0012$ to $+0.0017$ (bootstrap standard deviation $0.0006$ to $0.0023$). Third, the zero of a linear
+fit to the squared overlap ($10$ to $21$ fine-grid points per fit) is extrapolated to $N\to\infty$
+linearly in $N^{-\gamma}$. The exponent is not known; over $\gamma\in\{1/3,1/2,2/3\}$ the extrapolated
+zeros lie $-0.022$ to $+0.007$ from $\alpha_c$ (standard errors $0.003$ to $0.005$ at $\gamma=1/3$).
+With $m_i\in\{\lfloor\alpha k_2\rfloor,\lceil\alpha k_2\rceil\}$ the spread of $m$ raises
+$\avg{m^2}/\avg{m}$ in Eq.~\eqref{eq:eta} and lowers the threshold by up to $0.017$
+(Appendix~\ref{app:branching}); the extrapolated zeros lie $-0.007$ to $+0.011$ from this rounded
+threshold, so the data at these sizes do not separate the two. They do separate both from the
+alternatives: over all three exponents the smallest extrapolated zero lies $0.014$ to $0.078$ above
+$\alpha_g$, $0.029$ to $0.126$ above the binomial form and $0.032$ to $0.180$ above the Poisson form.
+At $k_2=9$, where $\alpha_ck_2=3$ is an integer and no rounding occurs, the extrapolated zero is
+$0.337\pm0.003$ ($0.327$ to $0.337$ over the three exponents) against $\alpha_c=1/3$, $\alpha_g=0.285$,
+$0.250$ (binomial) and $0.236$ (Poisson).
+
+\emph{Larger hyperedges and more blocks.} Nothing in the construction is specific to triangles or to
+two blocks. For an $r$-uniform layer with exact degree $k$, a walker that arrived through an in-block
+hyperedge has $(r-1)(m-1)$ in-block and $(r-1)b$ global children, so
+$\eta=(r-1)(\avg{m^2}/\avg m-1)$ and $\rho=(r-1)(k-1)$, the bulk of the clique projection $A_r$ ends at
+$(r-2)+2\sqrt\rho$, and
+\begin{equation}
+\alpha_c(r)=\frac{1+\sqrt{(k-1)/(r-1)}}{k}
+\label{eq:alphacr}
+\end{equation}
+(Appendix~\ref{app:branching}). For the projected-degree graph, with $(r-1)m_i$ in-block neighbours,
+the threshold becomes $\alpha_g(r)=[1+\sqrt{(r-1)k-1}]/[(r-1)k]$, and the Poisson and binomial forms become $1/\sqrt{(r-1)k}$ and
+$1/\sqrt{(r-1)(k-1)}$. We repeated the three checks for $4$-uniform layers with $k=4$, $7$, $10$ and
+$13$ ($N=1008$ to $16128$ with $16$ to $4$ realizations; $\alpha$ from $\alpha_c-0.10$ to $\alpha_c+0.10$,
+in steps of $0.005$ from $\alpha_c-0.04$ to $\alpha_c+0.05$) [Fig.~\ref{fig:extensions}(b)]. The squared
+overlap follows Eq.~\eqref{eq:overlap} with $r=4$, with a root-mean-square deviation above threshold
+falling from $0.03$--$0.06$ at $N=1008$ to $0.012$--$0.026$ at $N=16128$; at $N=16128$ the point at which
+the unsquared overlap reaches $1/2$ (squared overlap $1/4$) lies within $0.0022$ of the hypertree value for all four $k$. The extrapolated
+zeros lie $-0.014$ to $+0.010$ from the rounded threshold ($-0.025$ to $+0.001$ from
+Eq.~\eqref{eq:alphacr}; at $k=4$ and $13$, where $\alpha_ck$ is an integer, the two coincide), and the
+smallest lies $0.039$ to $0.126$ above $\alpha_g(4)$, $0.056$ to $0.152$ above the binomial form and
+$0.063$ to $0.197$ above the Poisson form. With $q$ equal blocks a global hyperedge carries no block
+signal whatever $q$ is, so $\eta$ and $\alpha_c$ do not depend on $q$ and the block mode is
+$(q-1)$-fold degenerate (Appendix~\ref{app:branching}). With three equal blocks at $k_2=9$ ($N=4032$ and
+$16128$, $4$ realizations, $\alpha$ from $\alpha_c-0.06$ to $\alpha_c+0.06$ in steps of $0.01$), the second
+and third eigenvalues of $A_2$ leave the bulk together while the fourth stays at its edge. The zero of
+a linear fit to the mean squared projection of the two modes on the block space lies at $0.317$ and
+$0.325$, against $0.319$ and $0.322$ for two blocks at the same sizes, and at $N=16128$ the projection
+agrees with the two-block hypertree formula within $0.004$ from $\alpha_c+0.02$ to $\alpha_c+0.06$.
+
+\begin{figure*}
+\vspace*{8pt}
+\includegraphics[width=\textwidth]{F1_threshold.pdf}
+\caption{Detectability of the triadic layer alone, $B=L_2/k_2$ (the diag normalization halves
+$\lambda_2(B)$ and leaves its eigenvectors unchanged). Homogeneous degrees, $k_2$ as in the legend.
+(a) Squared overlap of the Fiedler vector of $B$ with the block vector $u$ against $\alpha$ at $N=16128$
+(filled, 4 realizations) and $N=1008$ (open, 16 realizations). Lines: hypertree formula,
+Eq.~\eqref{eq:overlap}, with the rounded in-block degrees of the generator. (b) Measured minus predicted
+$\alpha$ against $N^{-1/3}$ (a heuristic axis) for $N=1008$, $2016$, $4032$, $8064$, $16128$ with $16$,
+$8$, $8$, $4$, $4$ realizations. Filled: point where the unsquared overlap $|\langle v_B,u\rangle|$ reaches
+$1/2$ (squared overlap $1/4$), minus the $\alpha$ at which Eq.~\eqref{eq:overlap} gives $1/4$; bars are bootstrap standard deviations. Open: zero of a linear
+fit to the squared overlap, minus the rounded threshold of Appendix~\ref{app:branching}. (c) Squared
+overlap of the slow mode with the block vector against $\alpha-\alpha_c$ for the hypergraph (filled,
+solid) and for a pairwise graph with the same projected degrees but no triangle bundling (open,
+dashed), $N=8064$, $4$
+realizations, $k_2=4$, $9$, $25$; dotted lines mark $\alpha_g-\alpha_c$, Eq.~\eqref{eq:alphag}.}
+\label{fig:threshold}
+\end{figure*}
+
+%===============================================================
+\section{Results on the planted model}
+%===============================================================
+
+\subsection{Shared communities}
+\label{sec:shared}
+
+Figure~\ref{fig:shared}(a) shows $\sup_sR$ against $\alpha$ at $N=4032$. The residual is largest at
+$\alpha=0$, where the triadic layer has no community structure, for every $k_2$: it falls from
+$1.60$ at $k_2=4$ to $0.34$ at $k_2=25$. At $\alpha_c$ it is $0.39$ to $0.13$. It reaches a minimum of
+$0.12$ to $0.03$ at an $\alpha$ between $0.65$ and $0.98$, and for $k_2\ge6$ it then rises again, by a factor of up to
+$2.4$, toward $\alpha=0.98$, where it is $0.12$ to $0.075$; between $\alpha=0.90$ and $0.98$ the triadic gap
+falls below the pairwise one. The contrast $\Delta R=[R(0)-R(0.98)]/R(0)$ is $0.78$ to $0.93$.
+
+The decay is linear, and its scale is not $\alpha_c$. Its initial slope in $s$ follows from first-order
+perturbation theory. With $\lambda_2(A)$ simple and $v_A$ its eigenvector,
+$\lambda_2(L(s))=\lambda_2(A)+s\,[v_A^\top Bv_A-\lambda_2(A)]+O(s^2)$, and Eq.~\eqref{eq:R} gives
+\begin{equation}
+R'(0^+)=\frac{v_A^\top Bv_A-\lambda_2(B)}{\lambda_2(A)} ,
+\label{eq:slope0}
+\end{equation}
+the cost of the pairwise slow mode on the triadic layer beyond the triadic gap, in units of the
+pairwise gap. This is exact. Let $u$ be the normalized $\pm$ block vector.
+A fraction $1-\alpha$ of every node's triangles comes from the global matching, three in four of
+those straddle the blocks, and each straddling triangle adds $8/N$ to $u^\top L_2u$, so
+\begin{equation}
+u^\top Bu=2(1-\alpha)
+\label{eq:rq}
+\end{equation}
+in expectation (measured mean deviation below $0.001$, standard deviation $0.005$ to $0.012$ per
+instance). Below $\alpha_c$ the gap of $B$ sits at the bulk edge, $\lambda_2(B)=\lambda_e=2-(1+2\sqrt\rho)/k_2$
+(measured within $0.01$ for $\alpha\le\alpha_c-0.05$). Write $v_A=q_Au+(1-q_A^2)^{1/2}w$ with $w\perp u,\mathbf1$.
+The pairwise slow mode is close to $u$ ($q_A=|\langle v_A,u\rangle|=0.990$ to $0.992$), and $w$ is built
+from pairwise bulk modes that do not know the triangles, so $w^\top Bw\simeq\mathrm{tr}B/N=2$ and the cross
+term averages to zero. Then
+\begin{equation}
+R'(0^+)\simeq\frac{2}{\lambda_2(A)}\left(\arq-q_A^2\,\alpha\right),
+\label{eq:slope0lin}
+\end{equation}
+linear in $\alpha$ with its zero at $\arq/q_A^2$, where
+\begin{equation}
+\arq=\frac{1+2\sqrt{2(k_2-1)}}{2k_2}>\alpha_c .
+\label{eq:arq}
+\end{equation} Here $\arq=(2-\lambda_e)/2$ is the point at which the
+Rayleigh quotient of the block vector itself reaches the bulk edge ($2\alpha k_2=1+2\sqrt\rho$, the
+threshold of an equitable partition with the same mean signal). On the instances of
+Fig.~\ref{fig:shared}, Eq.~\eqref{eq:slope0} agrees with a finite difference at step $10^{-5}$ to a
+relative $2\times10^{-4}$. The one approximation, $w^\top Bw\simeq2$, holds to within $5\%$: with the cross
+term included the measured value is $1.90$ to $2.06$ (means over realizations for
+$\alpha\le\alpha_c-0.05$), and Eq.~\eqref{eq:slope0lin} with the measured $q_A$ and $\lambda_2(A)$ lies within
+$-1.3\%$ to $+0.4\%$ of the measured slope. A linear fit of the measured slope over $\alpha\le\alpha_c$
+(coefficient of determination $0.9990$ to $0.9996$) vanishes at $0.99$ to $1.01$ times $\arq/q_A^2$, with
+$q_A^2=0.981$ to $0.983$.
+
+The supremum over $s$ follows the same line. Figure~\ref{fig:shared}(b) shows
+\begin{equation}
+\frac{\sup_sR(\alpha)}{\sup_sR(0)}=1-\frac{\alpha}{\arq}\qquad(\alpha\le\alpha_c),
+\label{eq:linear}
+\end{equation}
+with no fitted parameter. On the coarse grid ($43$ points with $\alpha\le\alpha_c$) the root-mean-square
+deviation is $0.008$. A second run adds $21$ values $\alpha/\alpha_c=0.400,0.425,\dots,0.900$ and $8$
+values from $0.95$ to $1.30$ for every $k_2$; over the resulting $181$ points with $\alpha\le\alpha_c$ the
+deviation is $0.010$, no single point deviates by more than $0.028$, and a free rescaling
+$\arq\to c\,\arq$ gives $c=0.993$. Beyond $\alpha_c$ the block mode of $B$ detaches from the
+bulk and $\lambda_2(B)$ drops below the bulk edge; the residual follows the line up to about
+$1.1\,\alpha_c$ and lies above it from $1.2\,\alpha_c$ on (mean deviation $+0.047$ between $1.2$ and
+$1.3\,\alpha_c$), as Eq.~\eqref{eq:slope0} predicts once $\lambda_2(B)$ drops below $\lambda_e$. The linear
+law is thus derived for the initial slope, Eq.~\eqref{eq:slope0lin}, and observed for the supremum: for each
+$k_2$ the largest and smallest values of $\sup_sR/R'(0^+)$ over $\alpha\le\alpha_c$ (means over
+realizations) differ by $5\%$ to $11\%$, so the supremum inherits the linear dependence, but we have no
+argument for that near-constancy.
+
+The two scales have different roles. $\alpha_c$ sets the regimes: below it $\lambda_2(B)$ sits at the bulk
+edge, which enters both $\arq$ and the endpoint slope below, and the linear law holds; above it both
+fail. $\arq$ sets the slope within the regime. For $k_2=4$ to $25$, $\arq$ is $2.09$ to $2.12$ times the
+Poisson value $1/\sqrt{2k_2}$, and a Poisson scale with a fitted factor ($2.09$, root-mean-square deviation $0.008$ against $0.010$) describes the same data
+slightly better; we use $\arq$ because it has no fitted parameter.
+
+\emph{Other sizes and pairwise parameters.} A third run varies $N$ and the pairwise layer ($4$
+realizations, $\alpha=x\,\alpha_c$ with $x=0,0.2,\dots,1$, and $\alpha=0.98$, for all six $k_2$). At
+$N=2016$ and $8064$ the root-mean-square deviation from Eq.~\eqref{eq:linear} is $0.012$ and $0.011$
+(largest single deviation $0.033$), and $\Delta R$ is $0.78$ to $0.93$ at both sizes, as at $N=4032$.
+The law rests on the pairwise slow mode being close to the block vector, the assumption behind
+Eq.~\eqref{eq:rq}. With $k_1-k_{1,\mathrm{in}}$ global stubs the pairwise blocks are detectable iff
+$(k_{1,\mathrm{in}}-1)^2>k_1-1$. For $(k_1,k_{1,\mathrm{in}})=(8,7)$, $(12,10)$, $(20,15)$ and $(20,18)$ at
+$N=4032$, where $|\langle v_A,u\rangle|\ge0.98$, the deviation is $0.010$ to $0.023$ (largest single
+deviation $0.062$) and $R$ is largest at $\alpha=0$ for every $k_2$. Weaker pairwise communities slow the
+decay: at $(10,7)$, with $|\langle v_A,u\rangle|=0.94$ to $0.95$, the residual lies above the line by up to
+$0.13$, and at $(10,5)$, with $0.72$ to $0.80$, by up to $0.29$. At $(10,3)$ the pairwise blocks are
+undetectable and the trend reverses: $R$ is largest at $\alpha=0.98$ for every $k_2$. This reversal
+follows from the same mechanism. The residual is large when one layer's slow mode is costly on the
+other, and with an unstructured pairwise layer that happens when the triadic layer is structured.
+
+\emph{Superdiffusion.} With shared communities $\zeta$ changes sign with the normalization for most
+parameters, but not for all [Fig.~\ref{fig:shared}(c)]. Two sparse triadic layers are superdiffusive under both normalizations in
+every realization: $k_2=4$ up to $\alpha=0.60$ ($1.08\,\alpha_c$; $6$ of $8$ at $1.10\,\alpha_c$, none from
+$1.15\,\alpha_c$), where the smaller of the two suprema falls from $0.31$ at $\alpha=0$ to $0.002$, and
+$k_2=6$ up to $\alpha_c$ ($4$ of $8$ at $\alpha=0.45$ and $2$ of $8$ at $1.05\,\alpha_c$), where it falls
+from $0.059$ to $0.001$. For $k_2=9$, $71$ of $400$ instances pass, all with suprema below $0.0004$; for
+$k_2\ge12$ none does. Near the crossing of the layer gaps a few more pass ($k_2=4$, $\alpha=0.90$: all
+$8$, with suprema near $0.001$).
+
+The dependence on $k_2$ follows from the endpoint test of Appendix~\ref{app:conventions}. Below $\alpha_c$
+the triadic layer is the faster one and its Fiedler vector is a bulk vector unrelated to the pairwise
+layer, on which its Rayleigh quotient is close to the mean eigenvalue $\mathrm{tr}(A)/N=1$. With
+$\lambda_2(B)$ at the bulk edge $\lambda_e=2-(1+2\sqrt\rho)/k_2$, the relative slope of $\lambda_2$ on
+leaving the triadic end is then
+\begin{equation}
+\frac{1}{g\lambda_e}-1 ,
+\label{eq:slope}
+\end{equation}
+with $g=1$ for mean and $g=1/2$ for diag, and $\sup_s\zeta>0$ iff it is positive. This holds for every
+$k_2$ under diag and for $k_2<9$ under mean, with equality at $k_2=9$. Averaged over realizations and over $\alpha\le0.9\,\alpha_c$ the measured slope
+agrees with Eq.~\eqref{eq:slope} within $0.033$ for all six $k_2$ and both normalizations (predicted
+$0.904$, $0.283$, $0$, $-0.119$, $-0.202$, $-0.289$ under mean for $k_2=4$, $6$, $9$, $12$, $16$, $25$);
+single values of $\alpha$ deviate by up to $0.044$ under mean and $0.088$ under diag, twice as much
+because the slope carries the factor $1/g$. At $k_2=9$ it is positive in $35\%$ of these instances, with
+values from $-0.066$ to $+0.016$. Figure~\ref{fig:shared}(c) shows the plateaus below $\alpha_c$ and the
+drop beyond it. An
+unstructured sparse triadic layer thus speeds up a strongly modular pairwise layer under both
+normalizations, and a dense one only under diag. This is superdiffusion from a triadic layer whose own
+partition is undetectable; for $k_2\ge9$ the shared-partition regime is one of spectral non-additivity
+only.
+
+\emph{Triangles against projected degrees.} The bulk edge in Eq.~\eqref{eq:slope} is that of the
+hypergraph. The pairwise graph of Sec.~\ref{sec:threshold}, with the same projected degrees but no
+triangle bundling and with $B_g=(2k_2I-A_g)/k_2$, has the bulk edge $\lambda_e^g=2-2\sqrt{2k_2-1}/k_2$ of a random $2k_2$-regular
+graph, which is higher, so its mean-normalization slope changes sign at $k_2=4+2\sqrt3\simeq7.46$
+instead of $9$. For $k_2=8$ the two predictions have opposite signs, $+0.064$ for the hypergraph and
+$-0.031$ for the graph. We generated both ensembles at $N=8064$ and $16128$ for $k_2=6$ to $10$, with
+$\alpha=0$ and $\alpha=\alpha_c/2$ and $8$ realizations each [Fig.~\ref{fig:extensions}(a)]. At $k_2=8$ all
+$32$ hypergraphs are superdiffusive under both normalizations ($\sup_s\zeta=0.003$ to $0.005$ under mean
+and $0.14$ to $0.24$ under diag), and none of the $32$ graphs is under mean: their endpoint slopes are
+$-0.040$ to $-0.023$, against $+0.050$ to $+0.070$ for the hypergraphs. Under diag both ensembles pass, as
+predicted. Over all five $k_2$ the measured gap of the triadic layer lies within $0.006$ of the
+predicted edge in every instance of both ensembles, and the mean slopes lie within $0.007$ of the
+predictions; both ensembles pass under both normalizations for $k_2\le7$, neither passes under mean at
+$k_2=10$, and at $k_2=9$, where the predicted slope vanishes, $13$ of the $32$ hypergraphs pass, with
+suprema below $10^{-4}$. A pairwise graph with the same projected degrees,
+without triangle bundling, thus misjudges both where the triadic communities become detectable and
+whether the mixture is superdiffusive.
+
+\begin{figure*}
+\vspace*{8pt}
+\includegraphics[width=\textwidth]{F2_shared_partition.pdf}
+\caption{Shared partition, $N=4032$, $8$ realizations per point, homogeneous degrees, $k_1=10$,
+$k_{1,\mathrm{in}}=9$, $k_2$ as in the legend; suprema over $s$ are exact. (a) $\sup_sR$ against $\alpha$,
+the same number in every convention. The tick on each curve marks $\alpha_c$, Eq.~\eqref{eq:alphac}.
+(b) The same data divided by their value at $\alpha=0$, against $\alpha/\arq$ with $\arq$ from
+Eq.~\eqref{eq:arq}. Dashed line: Eq.~\eqref{eq:linear}, no fitted parameter. The band is the range of
+$\alpha_c/\arq$ over $k_2$. (c) Mean over realizations of the smaller of the two endpoint slopes (mean
+and diag normalization, Appendix~\ref{app:conventions}) against $\alpha/\alpha_c$, both $\alpha$ grids. In
+each instance it is positive iff $\sup_s\zeta>0$ under both normalizations; below $\alpha_c$ it follows
+Eq.~\eqref{eq:slope}.}
+\label{fig:shared}
+\end{figure*}
+
+\subsection{Misaligned communities}
+\label{sec:misaligned}
+
+Exchanging a fraction $p$ of nodes between the triadic blocks rotates $v_B$ away from $v_A$: the
+squared sine of the angle $\theta$ between them grows from $0.02$--$0.12$ at $p=0$ to $1$ at $p=0.5$.
+Figure~\ref{fig:misaligned}(a) shows $\sup_sR$ against $\sin^2\theta$ at $N=2016$ for
+$\alpha\in\{0.7,0.8,0.9,0.98\}$, $k_2\in\{6,12,25\}$ and $p=0,0.05,\dots,0.5$. The residual grows in
+proportion to $\sin^2\theta$, as a two-mode argument suggests at second order. The slope of a
+proportional fit is nearly independent of $k_2$ and rises with $\alpha$: $1.56$ to $1.66$ at
+$\alpha=0.7$, $2.27$ to $2.38$ at $0.8$, $3.65$ to $3.85$ at $0.9$ and $6.71$ to $6.92$ at $0.98$
+(coefficient of determination $0.91$ to $0.96$). At $p=0.5$, $\sup_sR$ reaches $1.85$ to $7.69$. The
+four-cell bound of Sec.~\ref{sec:cells} lies above every point and follows the same law (open symbols).
+
+Superdiffusion sets in at a misalignment that depends on $\alpha$ [Fig.~\ref{fig:misaligned}(b)]. At
+$p=0$ no realization has $\sup_s\zeta>0$ under both normalizations. Every realization does from
+$p=0.05$ on at $\alpha=0.9$ and $0.98$, from $p=0.10$ at $\alpha=0.8$, and from $p=0.15$ ($k_2=6$, $12$;
+$3$ of $8$ at $p=0.10$ for $k_2=6$) or $p=0.20$ ($k_2=25$) at $\alpha=0.7$. The grid step in $p$ is
+$0.05$, so each onset lies within $0.05$ below the value quoted. At $p=0.5$, $\sup_s\zeta$ is $0.31$ to
+$6.22$ under the mean normalization and $0.92$ to $4.59$ under diag; at $\alpha=0.9$, $k_2=12$ it is
+$2.52$ (mean) and $4.34$ (diag), with $\sup_sR=4.49$.
+
+At other pairwise parameters ($N=2016$, $k_2=12$, $\alpha\in\{0.8,0.9\}$, $4$ realizations) $\sup_sR$ stays
+proportional to $\sin^2\theta$ (coefficient of determination $0.91$ to $0.95$, and $0.81$ to $0.83$ for the
+weak $(10,5)$), with a slope that depends on the pairwise layer: from $0.75$ to $0.95$ at $(10,5)$ and $1.25$ to $1.63$ at
+$(10,7)$ up to $2.34$ to $3.75$ at $(20,18)$, against $2.31$ and $3.70$ at $(10,9)$. In every case all
+realizations are superdiffusive under both normalizations from $p=0.10$, the smallest nonzero $p$
+tested, and at $(10,5)$ already at $p=0$.
+
+\begin{figure*}
+\vspace*{8pt}
+\includegraphics[width=\textwidth]{F3_misalignment.pdf}
+\caption{Misaligned partition, $N=2016$, $8$ realizations per point, homogeneous degrees, $k_1=10$,
+$k_{1,\mathrm{in}}=9$; suprema over $s$ are exact; color is $\alpha$, marker is $k_2$. (a) $\sup_sR$
+(filled) and the supremum of the four-cell Ritz bound (open) against $\sin^2\theta$ between the Fiedler
+vectors of $A$ and $B$. (b) Mean over realizations of the smaller of $\sup_s\zeta$ under the mean and
+diag normalizations against the exchanged fraction $p$ (grid step $0.05$). The vertical axis is linear
+below $0.01$ and logarithmic above.}
+\label{fig:misaligned}
+\end{figure*}
+
+\subsection{Degree heterogeneity}
+\label{sec:hetero}
+
+With heterogeneous degrees (minimum degree 3; uniform, Poisson and negative-binomial families with
+rank-matched or independent layer degrees; $N\in\{996,2004\}$, 4608 instances), the
+non-backtracking exit follows Eq.~\eqref{eq:alphac} with $k_2$ replaced by the size-biased mean
+degree $\kappa=\avg{k_2^2}/\avg{k_2}$ within the resolution of the $\alpha$ grid. The Fiedler vector of
+the mean-normalized $B$, however, is trapped on low-degree nodes, as Laplacian eigenvectors of
+heterogeneous networks generally are~\cite{HataNakao2017}: at $\bar k_2=12$ its half-overlap point moves
+from $0.30$ to $0.62$--$0.76$ for Poisson and heavier tails. We call a Fiedler pair peripheral when
+either vector $v$ has participation number $1/\sum_iv_i^4$ below 10 nodes or degree mass
+$\sum_iv_i^2k_i/\bar k$ (with the degrees of its own layer) below $0.5$. Under mean normalization a
+fraction $0.62$ to $0.76$ of the instances on the $\alpha$ grid is peripheral for these families
+[Fig.~\ref{fig:hetero}(a)].
+
+We therefore use the random-walk normalized mixture
+\begin{equation}
+N(s)=D(s)^{-1/2}\,[(1-s)A+sB]\,D(s)^{-1/2},
+\label{eq:rw}
+\end{equation}
+with $D(s)=(1-s)D_A+sD_B$ and $D_A$, $D_B$ the diagonals of $A$ and $B$. It is the normalized Laplacian of the combined
+weighted graph: it has the zero mode $D(s)^{1/2}\mathbf1$ for every $s$ and every degree sequence, its
+$\lambda_2$ is the relaxation rate of the random walk on that graph~\cite{Carletti2020}, and for
+homogeneous degrees it is the diag normalization at a reparametrized weight (Appendix~\ref{app:rw}).
+$R_N$ and $\zeta_N$ use an additive reference that weights the layer gaps by the layer masses. $R_N\ge0$
+is guaranteed only when the two layers' degrees are proportional, so we record $\min_sR_N$. In all 4608
+instances the zero mode holds to $7\times10^{-16}$ and $R_N$ is non-negative (smallest value
+$-2\times10^{-16}$), for independent layer degrees as well; $\lambda_2(N(s))$ has two local maxima on a
+grid of $41$ values of $s$ in $2.6\%$ of the instances, all with independent degrees.
+
+The degree-normalized layers remove the trapping: no Fiedler pair is peripheral at $\bar k_2=12$ for the
+uniform, Poisson and dispersion-$0.5$ families, and at dispersion $1.0$ a fraction $0.19$ to $0.27$
+(rank-matched) or $0.14$ to $0.24$ (independent) still is. Under $N(s)$ the contrast $\Delta R_N$ is
+$0.86$ to $0.90$ for homogeneous degrees, $0.81$ to $0.88$ for the rank-matched families and $0.67$ to
+$0.84$ for independent ones. Under misalignment (measured at $\alpha=0.9$, $\bar k_2=12$,
+$p\in\{0,0.05,0.1,0.2,0.3,0.5\}$, $N=2004$) $\sup_sR_N$ follows the homogeneous curve for rank-matched
+degrees [Fig.~\ref{fig:hetero}(b)]: it is $4.58$ to $4.67$ at $p=0.5$, against $4.50$ for homogeneous
+degrees and $1.5$ to $2.4$ under mean normalization for the Poisson and negative-binomial families.
+Independent layer degrees reach $3.80$: cross-order degree correlation, which Zhang, Lucas and Battiston
+found to shape the multiorder spectrum~\cite{ZhangLucasBattiston2023}, changes the size of the
+misalignment gain but not its form. Superdiffusion judged under the mean normalization and under
+$N(s)$ holds in every realization with $p\ge0.05$ for every degree family, independent degrees
+included, and in none at $p=0$ [Fig.~\ref{fig:hetero}(c)].
+
+\begin{figure*}
+\vspace*{8pt}
+\includegraphics[width=\textwidth]{F4_heterogeneity.pdf}
+\caption{Degree heterogeneity: homogeneous, uniform, Poisson and negative-binomial (dispersion $0.5$
+and $1.0$) degrees with rank-matched layers, and negative binomial $1.0$ with independent layer
+degrees; $\bar k_1=10$ with $90\%$ of pairwise stubs in-block, minimum degree 3. (a) Fraction of
+instances on the shared partition at $\bar k_2=12$ ($21$ values of $\alpha$ from $0$ to $0.98$, $8$
+realizations each) whose Fiedler pair is peripheral, for the mean-normalized layers ($A=L_1/\bar k_1$,
+$B=L_2/\bar k_2$; circles) and for the degree-normalized layers $D_A^{-1/2}AD_A^{-1/2}$ and
+$D_B^{-1/2}BD_B^{-1/2}$ (squares), at $N=2004$ (filled) and $N=996$ (open). (b) $\sup_sR$ and (c)
+$\sup_s\zeta$ against the exchanged fraction $p$ at $\alpha=0.9$, $\bar k_2=12$, $N=2004$, $8$
+realizations: mean normalization (dashed, open) and the random-walk normalized mixture $N(s)$ of
+Eq.~\eqref{eq:rw} (solid, filled).}
+\label{fig:hetero}
+\end{figure*}
+
+\subsection{Bounded stability regions}
+\label{sec:eigenratio}
+
+When the couplings of both orders reduce to the same function at linear order, the variational
+equation of the synchronized state decouples along the eigenvectors of the multiorder
+Laplacian~\cite{Lucas2020,Gambuzza2021}. For oscillators whose master stability function is negative only
+on an interval $(\nu_1,\nu_2)$, the synchronized state is then stable for some coupling strength iff the
+eigenratio $Q=\lambda_N/\lambda_2$ is below $\nu_2/\nu_1$~\cite{PecoraCarroll1998,BarahonaPecora2002}. Every convention multiplies
+$L(t)$ by a positive factor, so $Q$ depends on $t$ alone and $\min_tQ$ is the same number in all
+conventions. $\lambda_N(L(t))$ is convex and $\lambda_2(L(t))$ concave in $t$, so $Q(t)$ is quasi-convex,
+and a bounded search gives its minimum exactly. We call $G=\min(Q_A,Q_B)/\min_tQ-1$ the eigenratio gain:
+for $G>0$ the mixture synchronizes for a range of $\nu_2/\nu_1$ for which neither order does alone.
+With $Q_B<Q_A$, first-order perturbation theory at $t=1$ and quasi-convexity give the analogue of the
+endpoint test: $G>0$ iff
+$v_B^\top Av_B/\lambda_2(B)>v_N^\top Av_N/\lambda_N(B)$, with $v_N$ the top eigenvector of $B$.
+
+We computed $G$ on every instance of Figs.~\ref{fig:shared} and \ref{fig:misaligned}. With shared
+communities it behaves like $R$. It is largest at $\alpha=0$, from $0.89$ at $k_2=4$ to $0.05$ at
+$k_2=25$, and positive in all $344$ instances with $\alpha\le\alpha_c$: there both $v_B$ and $v_N$ are
+bulk vectors with Rayleigh quotient close to $1$ on $A$ ($0.98$ to $1.01$ in eight instances we
+checked at $k_2=4$, $9$ and $25$), and the test reduces to
+$\lambda_2(B)<\lambda_N(B)$. Above $\alpha_c$ the block mode of $B$ costs little on $A$ and the gain
+vanishes, for $k_2\ge9$ from an $\alpha$ between $\alpha_c$ and $\arq$ on; it reappears, at $0.02$ to $0.16$,
+where the layer gaps nearly cross ($\alpha=0.9$), and at $\alpha=0.98$ the pairwise end has the smaller
+ratio and $G=0$. Meanwhile $\min_tQ$ itself grows with $\alpha$, from $1.7$ to $3.0$ at $\alpha=0$ to
+$12.6$ to $16.1$ at $\alpha=0.9$, because $\lambda_2(B)$ falls as the triadic communities sharpen.
+Misalignment lowers it again [Fig.~\ref{fig:extensions}(c)]. Every realization has $G>0$ from $p=0.05$,
+the smallest nonzero $p$, for all $\alpha$ and $k_2$, at or before the onset of superdiffusion. At
+$p=0.5$, $\min_tQ$ is $2.4$ to $3.0$ for every $\alpha$ and $k_2$, close to the values for an
+unstructured triadic layer, against $4.4$ to $18.3$ at $p=0$; there $G=0.84$ to $5.6$. At the minimizing
+weight $\lambda_2$ is $1.3$ to $7.1$ times its value at $p=0$, while $\lambda_N$ changes by a factor
+$0.67$ to $1.15$: the gain comes from the slow end of the spectrum, as for $R$. Misaligned communities
+thus widen the range of bounded stability regions in which synchronization is possible.
+
+\begin{figure*}
+\vspace*{8pt}
+\includegraphics[width=\textwidth]{F5_extensions.pdf}
+\caption{Triangles against projected degrees, larger hyperedges and the eigenratio. (a) Endpoint slope
+of $\lambda_2$ at the triadic end under the mean normalization, Eq.~\eqref{eq:slope}, against $k_2$ for
+the hypergraph (filled) and for the pairwise graph with the same projected degrees but no triangle
+bundling (open), $\alpha=0$,
+$N=16128$, $8$ realizations (bars: standard deviation). Lines: $1/\lambda_e-1$ with the bulk edge of
+each ensemble; dotted lines mark their zeros at $k_2=4+2\sqrt3$ (graph) and $9$ (hypergraph).
+Superdiffusion under the mean normalization requires a positive slope. (b) $4$-uniform layer: squared
+overlap of the Fiedler vector of its clique projection with the block vector against $\alpha$ at
+$N=16128$ (filled, $4$ realizations) and $N=1008$ (open, $16$ realizations), $k$ as in the legend.
+Lines: hypertree formula, Eq.~\eqref{eq:overlap} with $r=4$ and the rounded in-block degrees.
+(c) Minimum over $t$ of the eigenratio $\lambda_N/\lambda_2$ of $L(t)$ against the exchanged fraction
+$p$, misaligned partition, $N=2016$, $8$ realizations; color is $\alpha$, marker is $k_2$.}
+\label{fig:extensions}
+\end{figure*}
+
+%===============================================================
+\section{Empirical hypergraphs}
+\label{sec:empirical}
+%===============================================================
+
+We first screened thirteen hypergraphs from XGI-data~\cite{XGI}: face-to-face contacts in a primary
+school~\cite{Stehle2011,GenoisBarrat2018}, a high school~\cite{Mastrandrea2015,Benson2018}, a science
+gallery and a conference~\cite{Isella2011}, a hospital ward~\cite{Vanhems2013}, a workplace in two
+years and a second conference~\cite{Genois2015,GenoisBarrat2018} and a village~\cite{Ozella2021}; two
+email datasets~\cite{Benson2018}; and the committees of the two chambers of the U.S.\
+Congress~\cite{Chodrow2021}. For the high school we also use the version with class
+labels~\cite{Mastrandrea2015,Benson2018}. Size-2 hyperedges give $L_1$ and size-3 hyperedges $L_2$ on
+the nodes present in both layers, either on the common connected component or on its core in which
+every node lies in at least three triangles, and either unweighted or with hyperedge multiplicities as
+weights. Peripheral Fiedler pairs are identified as in Sec.~\ref{sec:hetero}, on the mean-normalized
+and on the degree-normalized layers. Table~\ref{tab:empirical} lists every dataset with suprema under
+the mean and diag normalizations and under $N(s)$, including four more datasets that we added under a
+pre-registration, reported at the end of this section.
+
+\input{table_empirical}
+
+The planted model makes a prediction for these data. In contact networks the triangles are cliques of
+people who are together, so the two orders should mostly share their communities; Sec.~\ref{sec:shared}
+then predicts a modest residual and no superdiffusion on extended modes, and Sec.~\ref{sec:misaligned}
+requires slowest cuts that differ between the orders. The screen bears this out. The two committee
+datasets have no two-layer core. In the primary school and the village $\zeta$ is never positive under
+both normalizations, in any of the four settings. In six datasets (high school, hospital ward, both
+conferences and both email datasets) it is positive only on peripheral Fiedler pairs. On a
+non-peripheral pair it is positive in three: the science gallery (three of four settings) and one
+weighted setting of each workplace dataset ($N=54$ and $172$). Under all three operators, with
+non-peripheral pairs under both screens, only four settings qualify, all weighted: the science
+gallery's core and component and the two workplace cases. The high-school core ($N=290$, nine classes)
+is an aligned control: both Fiedler vectors lie $97$--$98\%$ in the span of the class indicators,
+$\sin^2\theta=0.045$, $\sup_sR=0.057$, and no operator gives superdiffusion.
+
+The unweighted science-gallery core~\cite{Isella2011} ($N=218$) is the clearest case under the two
+normalizations: $\sup_s\zeta=0.277$ (mean) and $0.053$ (diag) on a non-peripheral Fiedler pair
+[Figs.~\ref{fig:empirical}(a) and \ref{fig:empirical}(b)], with $\sup_sR=0.447$. Its two orders share
+most of their community structure (pairwise Louvain $Q=0.72$, triadic $Q=0.82$, normalized mutual
+information $0.78$), but their slowest cuts differ: $\sin^2\theta=0.68$, the sign table of
+$(v_A,v_B)$ has one empty cell [Fig.~\ref{fig:empirical}(c)], and the two minority sides are disjoint
+and consist almost entirely of whole Louvain communities of the pairwise layer ($31$ of $31$, $10$ of
+$10$ and one further node on the $v_A$ side; $41$ of $41$, $21$ of $33$ and one further node on the
+$v_B$ side). Under the random-walk normalized mixture, however, this core is not superdiffusive:
+$\sup_s\zeta_N=0$, attained at the pairwise end, with $\sup_sR_N=0.219$. With multiplicities as
+weights the same core is superdiffusive under all three operators ($\sup_s\zeta_N=0.147$).
+
+Four nulls on the unweighted core test the predictions of the planted model
+[Figs.~\ref{fig:empirical}(d) and \ref{fig:empirical}(e)]. Degree-preserving rewiring of the triadic layer ($100$ samples) removes its
+communities and keeps the pairwise ones, which by Sec.~\ref{sec:shared} is the case of largest $R$,
+superdiffusive under diag by itself. Both happen: $\sup_sR=1.75\pm0.13$ against $0.447$ observed ($R_N$:
+$0.81\pm0.04$ against $0.219$), and $\sup_s\zeta$ under diag exceeds the observed value in $88$ of $100$
+samples. Rewiring both layers removes the pairwise communities as well and should lower $R$: under the
+mean normalization it does ($0.22\pm0.06$; the observed value is $3.8$ standard deviations above),
+under $N(s)$ it does not ($R_N=0.281\pm0.018$, above the observed $0.219$). Under the mean normalization
+the observed $\zeta$ exceeds both rewired nulls ($0.018\pm0.026$ and $0.020\pm0.030$), but every null's
+mean-normalized Fiedler pair is peripheral, so this compares an extended mode with peripheral ones.
+Under diag and under $N(s)$ the nulls exceed the observed $\zeta$ ($\sup_s\zeta_N=0.15\pm0.02$ and
+$0.27\pm0.02$ against $0$). Relabelling the nodes of the triadic layer keeps both layers' structure but
+scrambles their correspondence, the extreme of misalignment, and gives speed-ups of $17$ to $39$ under
+every operator. The degree-preserving nulls therefore do not single out the observed speed-up: under
+diag and $N(s)$ an unstructured triadic layer gives more, as the planted model predicts, and the
+remaining contrast under the mean normalization is with peripheral modes.
+
+Which modes carry the gap of the mixture can be read from Ritz bounds built from the layers' own modes,
+never from the mixture [Fig.~\ref{fig:empirical}(f)]. Flat sign-cell indicators, the analogue of the
+four-cell space of Sec.~\ref{sec:cells}, fail here ($\sup_sR\le11.6$ against $0.447$): the modes are
+concentrated inside communities rather than uniform on cells. The two lowest modes of each layer,
+without any cut, bound $\sup_sR$ by $0.513$, and the same four modes restricted to the three occupied
+sign cells (twelve dimensions out of $218$) by $0.474$. These are diagnostics of where the slow mode
+lives, the second chosen after flat cells failed; we show every trial space we tried.
+
+\emph{A pre-registered test beyond contact data.} In contact data the triangles are cliques of people
+who are together, which favours shared communities. To test the mechanism where the two orders need
+not share them, we fixed four further datasets, the predictions and their pass criteria before
+loading any of the data, in a dated pre-registration file of the code repository
+(\texttt{docs/phase2/PREREGISTRATION.md}). The datasets are co-sponsorships of bills in the U.S.\ Senate
+and House~\cite{Fowler2006a,Fowler2006b,Chodrow2021}, the tags of Mathematics Stack Exchange
+questions~\cite{Benson2018}, and co-citations of highly cited computer-science
+papers~\cite{Nakajima2025}. The pipeline is the one above. Over the settings with a non-peripheral
+Fiedler pair on the mean-normalized layers, we predicted a positive Spearman correlation between
+$\sin^2\theta$ and $\sup_sR$ (P1) and a median $\sin^2\theta$ above the value $0.26$ of the earlier
+data (P2), each to be declared inconclusive with fewer than four such settings; that degree-preserving
+rewiring of the triadic layer raises $\sup_sR$ in at least $90\%$ of samples wherever the unweighted
+core has such a pair with $\sin^2\theta<0.5$ (P3); and the same for the two weighted contact settings
+above with $\sin^2\theta<0.5$, the weighted science-gallery component and the weighted 2015 workplace
+core, under two
+weighted rewirings, one of which keeps every node's strength (P5). Item P4 of the file, a count of
+superdiffusive settings with no prediction attached, is reported in the last three columns of
+Table~\ref{tab:empirical}. Two computational amendments, made
+before any null result was seen, are recorded in the same file: null samples with a disconnected layer
+are skipped and counted, and a slowly converging eigensolver falls back to shift-invert Lanczos.
+
+None of the $16$ new settings has a non-peripheral Fiedler pair on the mean-normalized layers: the
+smaller participation number of the two Fiedler vectors is $1.0$ to $15.6$, and the smaller degree mass
+at most $0.29$. P1 and P2 are therefore inconclusive, and P3 applies to no dataset. P5 passes: triadic
+rewiring raises $\sup_sR$ in every one of the $99$ or $100$ samples, in both settings and both
+rewirings. But every null sample of these settings has a peripheral Fiedler pair, so, as for the
+unweighted science-gallery nulls, the rise compares an extended observed mode with localized null
+ones. Reported without a prediction, the weighted science-gallery core ($\sin^2\theta=0.79$) is the
+one weighted setting whose $\sup_s\zeta$ is reached by at most $1\%$ of the null samples under both
+normalizations, in all four weighted nulls; for the other three, $20\%$ to $100\%$ of the samples reach
+it under the mean normalization and $72\%$ to $100\%$ under diag. No new setting is superdiffusive
+under all three operators. In an analysis that was not
+pre-registered, the degree-normalized layers have non-peripheral Fiedler pairs in nine of the new
+settings (all four of the Senate data, three of the House data and the two weighted tag settings).
+Over these nine, the Spearman correlation between $\sin^2\theta$ and $\sup_sR_N$ is $0.85$ and the
+median $\sin^2\theta$ is $0.18$, against $0.55$ and $0.19$ over the $28$ such settings of the thirteen
+earlier datasets. In the non-contact data we tested, the slowest mean-normalized modes are trapped on
+weakly attached nodes in every setting, the trapping that $N(s)$ removes; a test of the planted model
+on such data has to be made on the degree-normalized layers, and ours, made there after the fact, is
+exploratory.
+
+\begin{figure*}
+\vspace*{8pt}
+\includegraphics[width=\textwidth]{F6_empirical.pdf}
+\caption{Empirical cores, every node in at least three triangles, unweighted: science gallery
+($N=218$) and the high-school control ($N=290$). (a) $R(s)$ (solid) and $R_N(s)$ (dotted). (b) $\zeta(s)$
+under the mean (solid) and diag (dashed) normalizations and under $N(s)$ (dotted); all curves exact on
+$101$ values of $s$. (c) Science gallery: number of nodes by the signs of the two Fiedler vectors. (d)
+$\sup_s\zeta$ under mean, diag and $N(s)$, and (e) $\sup_sR$ and $\sup_sR_N$, for four nulls:
+degree-preserving rewiring of the triadic layer or of both layers ($100$ samples each), and relabelling
+of the triadic layer within triadic-degree bins or freely ($200$ each); boxes are quartiles, whiskers
+the range, dashed lines the observed values; the vertical axis is linear below $0.3$ and logarithmic
+above. (f) Ritz upper bounds on $\sup_sR$ (filled) and $\sup_s\zeta$ under the mean normalization (open)
+from trial spaces built from the layers' own modes or communities, never from the mixture (dimension in
+parentheses); dashed lines: exact values.}
+\label{fig:empirical}
+\end{figure*}
+
+%===============================================================
+\section{Discussion}
+%===============================================================
+
+
+The slowest relaxation of a mixture of two interaction orders is set by how the orders' slow modes sit
+relative to each other. If the slow modes coincide, the layers relax additively and $R=0$. The more the
+slow mode of one layer costs on the other, the larger the non-additive gain. The planted model makes
+this cost explicit in two limits. With a shared partition, the pairwise block vector costs
+$2(1-\alpha)$ on the triadic layer, while the triadic gap stays at the bulk edge until the triadic
+partition becomes detectable at $\alpha_c$. The gain is therefore largest for a structureless triadic
+layer and falls linearly in $\alpha$ on the scale $\arq$. A triadic layer that repeats the pairwise
+communities adds least. With misaligned partitions the two slow modes are different block vectors,
+each costly on the other layer. The gain then grows with $\sin^2\theta$, up to several times the
+additive gap, and the eigenratio falls with it because the gain sits at the slow end of the spectrum.
+The fact that the triadic layer's projected edges come bundled in triangles matters twice. It sets
+where the triadic communities become detectable, and at intermediate triadic degree it decides whether
+the mixture is superdiffusive at all.
+
+Whether the gain amounts to superdiffusion depends on the balance of the two layer gaps,
+Eq.~\eqref{eq:Rzeta}, and so on the normalization. Requiring $\sup_s\zeta>0$ under both normalizations
+singles out two cases. One is misaligned communities, beyond an exchanged fraction that shrinks as the
+triadic communities sharpen. The other is a sparse, unstructured triadic layer. In the contact data we
+examined, triangles are cliques of people who are together. The orders there mostly share their
+communities, and superdiffusion on extended modes is correspondingly rare. Statistical inference with a
+multi-order stochastic block model finds that different block affinities govern different interaction
+orders in many real hypergraphs~\cite{Nakajima2025}. Such data are where misalignment should matter
+most, provided degree heterogeneity does not trap the slow modes.
+
+Several limits should be kept in mind. The threshold $\alpha_c$ rests on a tree computation, and its
+transfer to the finite exact-degree ensemble is not proven. For triangles and for four-node hyperedges
+it is supported by the overlap curves, by a finite-size extrapolation whose exponent is not known, and
+by its separation from the Poisson, binomial and projected-graph forms. The linear law is derived only
+for the initial slope of $R$ in $s$. For the supremum, Eq.~\eqref{eq:linear}, it is an observation. We
+tested it at three sizes, and it holds whenever the pairwise slow mode is close to the block vector but
+weakens as the pairwise communities weaken. The four-cell problem only bounds the residual from above,
+and a parameter-free prediction is left for future work. For heterogeneous degrees the random-walk
+normalized mixture has an exact zero mode, but $R_N\ge0$ is guaranteed only for proportional layer
+degrees, even though it held in every instance we computed. The empirical evidence for superdiffusion
+on extended modes is weak. Under all three operators it rests on four weighted settings of three small
+contact networks, and weighted nulls single out only the science-gallery core under both
+normalizations. The clearest unweighted case is not superdiffusive under $N(s)$, and degree-preserving
+nulls do not single it out under diag or $N(s)$. Our pre-registered test on four non-contact
+hypergraphs was inconclusive, because their mean-normalized slow modes are trapped on weakly attached
+nodes in every setting. The comparison we made on degree-normalized layers is exploratory. The
+threshold argument covers any hyperedge size and number of blocks, but the residual and the
+misalignment results were obtained for two blocks and triangles only. Finally, we worked at the linear
+level. The eigenratio was computed for the planted model only, and the nonlinear dynamics of
+synchronization away from the synchronized state is left for future work.
+
+\begin{acknowledgments}
+The author used Google Gemini and Anthropic Claude for assistance with simulation and verification
+scripting and for language editing during manuscript preparation. The author verified all derivations,
+numerical results, and text and takes full responsibility for the content.
+\end{acknowledgments}
+
+\section*{DATA AVAILABILITY}
+The code that generates the hypergraphs, computes the spectra and draws the figures, and the result
+tables behind every number in this paper, are available at
+\url{https://github.com/Prajwal-yadav-1976/hosync}, together with the dated pre-registration file of
+Sec.~\ref{sec:empirical}, \texttt{docs/phase2/PREREGISTRATION.md}, and its two amendments. The empirical hypergraphs were obtained from
+XGI-data~\cite{XGI}.
+
+
+\appendix
+
+\section{Conventions and exact suprema}
+\label{app:conventions}
+
+Let $g$ be the factor of the triadic layer relative to the mean normalization, $g=1$ for mean and
+$g=1/2$ for diag. In every convention the Laplacian is
+\begin{equation}
+\sigma_1A+\sigma_2gB=(\sigma_1+g\sigma_2)\,[(1-t)A+tB],\qquad t=\frac{g\sigma_2}{\sigma_1+g\sigma_2},
+\end{equation}
+with $\sigma_1$, $\sigma_2$ and $t(s)$ as in Table~\ref{tab:conventions}. The residual of
+Eq.~\eqref{eq:R}, evaluated with the layers and weights of a convention, is invariant under the
+overall factor and equals the mean-normalized $R$ at $t(s)$,
+\begin{equation}
+R_{\mathrm{conv}}(s)=R(t(s)),
+\end{equation}
+which we verified numerically to $3\times10^{-16}$. The superdiffusion index becomes
+\begin{equation}
+\zeta_{\mathrm{conv}}(s)=\zeta_g(t)\equiv\frac{\lambda_2(L(t))}{[(1-t)+t/g]\max[\lambda_2(A),g\lambda_2(B)]}-1 .
+\end{equation}
+Since $t$ maps $(0,1)$ onto itself, $\sup_sR$ is the same number in all four conventions and
+$\sup_s\zeta$ depends on $g$ but not on the budget: the four conventions are two normalizations.
+
+\begin{table}[htb]
+\caption{The four conventions. $s$ is the triadic share of the budget, $g$ the factor of the triadic
+layer relative to $B=L_2/\bar k_2$, and $t(s)$ the weight at which Eq.~\eqref{eq:Ls} is evaluated.}
+\label{tab:conventions}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Convention & $\sigma_1$ & $\sigma_2$ & $g$ & $t(s)$\\
+\hline
+sumB, mean & $1-s$ & $s$ & $1$ & $s$\\
+sumB, diag & $1-s$ & $s$ & $1/2$ & $s/(2-s)$\\
+driveA, mean & $(1-s)/\bar k_1$ & $s/\bar k_2$ & $1$ & $\dfrac{s\bar k_1}{(1-s)\bar k_2+s\bar k_1}$\\[6pt]
+driveA, diag & $(1-s)/\bar k_1$ & $s/\bar k_2$ & $1/2$ & $\dfrac{s\bar k_1}{2(1-s)\bar k_2+s\bar k_1}$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\emph{Exact suprema.} $f(t)=\lambda_2(L(t))$ is concave, as a minimum over unit vectors $x\perp\mathbf1$
+of functions linear in $t$. $R(t)=f(t)/\ell(t)-1$ with $\ell(t)=(1-t)\lambda_2(A)+t\lambda_2(B)>0$ is
+therefore quasi-concave: its superlevel set $\{t:f(t)\ge(1+c)\,\ell(t)\}$ is convex for every $c$. The
+same holds for $\zeta_g(t)$, whose denominator is affine and positive. Both are unimodal on $[0,1]$,
+and we compute their suprema, endpoints included, by a bounded Brent search to a tolerance of
+$10^{-6}$ in $t$ (a median of $44$ evaluations of $\lambda_2$ per instance). On a test instance
+the result agrees with a scan of $2001$ values of $t$ to $10^{-6}$.
+
+\emph{Endpoint test.} Write $X=A$, $Y=gB$ and $f(q)=\lambda_2((1-q)X+qY)$ for the convex weight $q$ on
+$Y$, and suppose $\lambda_2(Y)\ge\lambda_2(X)$. Then $\sup_{0<q<1}f>\lambda_2(Y)$ iff $f$ decreases on
+approaching $q=1$, and first-order perturbation theory at $q=1$ gives
+\begin{equation}
+\sup_s\zeta>0\iff\min_{v}v^\top Xv>\lambda_2(Y),
+\label{eq:endpoint}
+\end{equation}
+where $v$ runs over the unit vectors of the $\lambda_2$-eigenspace of $Y$. The same holds with $X$ and
+$Y$ exchanged when $X$ is the faster layer. In words: the mixture can beat the faster layer iff the
+faster layer's slowest mode is relaxed faster by the other layer than by its own. Every run stores the
+test for both normalizations. Wherever the relative slope exceeds $10^{-3}$ in magnitude its sign
+agrees with that of the computed supremum in every instance of the shared-partition runs.
+
+\section{Non-backtracking and branching details}
+\label{app:branching}
+
+\emph{Reduction.} For an $r$-uniform hypergraph with $n$ nodes, $M$ hyperedges, adjacency $A_r$
+($(A_r)_{ij}$ the number of hyperedges containing $i$ and $j$) and degree matrix $D$, the
+non-backtracking operator acts on oriented hyperedges $x\to e$, $x\in e$, with
+$\mathbf B_{(x\to e),(y\to f)}=1$ if $y\in e\setminus\{x\}$ and $f\ne e$, and $0$ otherwise.
+Lemma~1 of Ref.~\cite{StephanZhu2022}, the Ihara--Bass formula for uniform hypergraphs, gives
+\begin{multline}
+\det(\mathbf B-zI)=(z-1)^{(r-1)M-n}(z+r-1)^{M-n}\\
+\times\det\!\left[z^2-z\,(A_r-(r-2)I)+(r-1)(D-I)\right],
+\label{eq:sz}
+\end{multline}
+the characteristic polynomial of the $2n\times2n$ matrix
+$\begin{pmatrix}0&D-I\\-(r-1)I&A_r-(r-2)I\end{pmatrix}$ times the trivial factors; for $r=3$ this is the
+matrix quoted in Sec.~\ref{sec:threshold}. It holds for heterogeneous degrees. We checked
+Eq.~\eqref{eq:sz} on random hypergraphs with heterogeneous degrees for $r=3$, $4$ and $5$, where
+$\log|\det|$ of the two sides agree to a relative $10^{-15}$, and for $r=3$ also eigenvalue by eigenvalue
+to $6\times10^{-14}$. For $D=kI$ each eigenvalue $\lambda$ of $A_r$ yields two non-backtracking
+eigenvalues with $\lambda=(r-2)+\eta+\rho/\eta$, $\rho=(r-1)(k-1)$, which for $r=3$ is
+Eq.~\eqref{eq:ib}, and the bulk of $A_r$ ends at $(r-2)+2\sqrt\rho$.
+
+\emph{Two-type branching.} Near a typical node the hypergraph is locally a hypertree. A
+non-backtracking walker at node $j$ arrived through a hyperedge that is either in-block or global.
+With $m_j$ in-block and $b_j=k-m_j$ global hyperedges at $j$, a walker that arrived through an
+in-block hyperedge has $(r-1)(m_j-1)$ in-block and $(r-1)b_j$ global children, and one that arrived
+through a global hyperedge has $(r-1)m_j$ and $(r-1)(b_j-1)$. Arrival through an in-block (global)
+hyperedge selects $j$ with probability proportional to $m_j$ ($b_j$). The mean offspring matrix and its
+signed part, in which only in-block children carry the parent's block sign, are
+\begin{equation}
+\begin{aligned}
+\mathsf M&=(r-1)\begin{pmatrix}\frac{\avg{m(m-1)}}{\avg m}&\frac{\avg{mb}}{\avg m}\\[3pt]
+\frac{\avg{mb}}{\avg b}&\frac{\avg{b(b-1)}}{\avg b}\end{pmatrix},\\
+\mathsf S&=(r-1)\begin{pmatrix}\frac{\avg{m(m-1)}}{\avg m}&0\\[3pt]\frac{\avg{mb}}{\avg b}&0\end{pmatrix}.
+\end{aligned}
+\end{equation}
+Both rows of $\mathsf M$ sum to $\rho=(r-1)(k-1)$, the Perron root, and the nonzero eigenvalue of
+$\mathsf S$ is $\eta=(r-1)(\avg{m^2}/\avg m-1)$, Eq.~\eqref{eq:eta} for $r=3$. The block mode separates
+when $\eta^2>\rho$, which for $m=\alpha k$ gives Eq.~\eqref{eq:alphacr}. The heuristic step is to
+identify the informative non-backtracking eigenvalue of the finite hypergraph with $\eta$. For Poisson
+hypergraph block models the corresponding statement is a theorem~\cite{StephanZhu2022}; for the
+exact-degree ensemble it is open.
+
+\emph{More blocks.} With $q$ equal blocks, let $x$ be any block vector with $\sum_bx_b=0$. The other
+members of a global hyperedge come from the global matching and lie in each block with probability
+$1/q$, whatever the block of the walker, so a global child carries the mean value $0$ of $x$, and an
+in-block child carries its parent's value. The signed offspring matrix is therefore $\mathsf S$ above
+for every $q$ and every such $x$: $\eta$, and with it $\alpha_c$, does not depend on $q$, and the block
+mode is $(q-1)$-fold degenerate. The same holds for the projected-degree graph and $\alpha_g$, and for
+the Poisson form $1/\sqrt{(r-1)k}$, which is the Kesten--Stigum bound written in terms of the planted
+fraction.
+
+\emph{Rounding.} The generator gives every node $\lfloor\alpha k\rfloor$ or $\lceil\alpha k\rceil$
+in-block hyperedges, the latter with frequency $f=\alpha k-\lfloor\alpha k\rfloor$. Then
+$\avg{m^2}/\avg m=\alpha k+f(1-f)/(\alpha k)$, and solving $\eta^2=\rho$ with this value gives a
+rounded threshold. For triangles it lies $0$ to $0.017$ below Eq.~\eqref{eq:alphac} for the six values
+of $k_2$ we use; the two coincide when $\alpha_ck_2$ is an integer, as for $k_2=9$.
+
+\emph{Outlier and overlap.} With the relation above the outlier of $A_r$ is
+$\lambda_{\mathrm{out}}=(r-2)+\eta+\rho/\eta$, so for triangles and $m=\alpha k_2$
+\begin{equation}
+\lambda_2(B)=\begin{cases}2-\dfrac{1+2\sqrt\rho}{k_2},&\alpha\le\alpha_c,\\[8pt]
+2-2\alpha-\dfrac{1-\alpha}{\alpha k_2-1},&\alpha>\alpha_c.\end{cases}
+\end{equation}
+The residue of the hypertree resolvent at the outlier gives the squared overlap of the corresponding
+eigenvector with the block vector,
+\begin{equation}
+|\langle v_B,u\rangle|^2=\mu\left(1-\frac{\rho}{\eta^2}\right)\frac{\eta}{(\eta-1)(\eta+r-1)},
+\label{eq:overlap}
+\end{equation}
+with $\mu=(r-1)\avg m$, for $\eta^2>\rho$ and zero otherwise; for $m=\alpha k$ it reduces to $(1-\rho/\eta^2)\,\eta/(\eta-1)$.
+The overlap vanishes at the threshold. The unsquared overlap $|\langle v_B,u\rangle|$ reaches $1/2$
+(squared overlap $1/4$) where Eq.~\eqref{eq:overlap} equals $1/4$, which for triangles is $0.007$ to $0.020$ above $\alpha_c$ for the six values of $k_2$ we use.
+
+\emph{Equitable comparison.} On an equitable graph with $d_1$ in-block and $d_2$ cross neighbours per
+node, the same construction with cross edges carrying a definite opposite sign gives the signed matrix
+$\begin{pmatrix}d_1-1&-d_2\\d_1&-(d_2-1)\end{pmatrix}$, with trace $d_1-d_2$ and determinant
+$d_1+d_2-1$. Its eigenvalues are the non-backtracking images of the exact eigenvalue $d_1-d_2$ of the
+block vector~\cite{ZhuZhu2023}, and they are real iff
+$(d_1-d_2)^2>4(d_1+d_2-1)$~\cite{Brito2016,Barucca2017}. In our ensemble the remaining links are random,
+the block vector is not an eigenvector, and the transition is a different one: at equal mean signal the
+block mode separates earlier, at $\alpha_c<\arq$, where $\arq$ of Eq.~\eqref{eq:arq} is the point at
+which the Rayleigh quotient $2\alpha k_2$ of the block vector on $A_2$ reaches the bulk edge
+$1+2\sqrt\rho$.
+
+
+\section{Random-walk normalized mixture}
+\label{app:rw}
+
+Write $D_A=\mathrm{diag}(A)$ and $D_B=\mathrm{diag}(B)$ for the mean-normalized layers, so that
+$(1-s)A+sB=D(s)-W(s)$ with $D(s)=(1-s)D_A+sD_B$ and $W(s)$ the weighted adjacency of the combined
+graph. The operator of Eq.~\eqref{eq:rw},
+\begin{equation}
+N(s)=D(s)^{-1/2}\,[(1-s)A+sB]\,D(s)^{-1/2},
+\end{equation}
+is the normalized Laplacian of that graph. For every $s$ and every degree sequence it has the zero mode
+$D(s)^{1/2}\mathbf1$, its spectrum lies in $[0,2]$, and $\lambda_2(N(s))$ is the relaxation rate of the
+random walk $\dot x=-D(s)^{-1}[(1-s)A+sB]\,x$, which conserves $\mathbf1^\top D(s)x$ and relaxes to a
+constant~\cite{Carletti2020}. Using $L_1$ and $L_2$ in place of $A$ and $B$ only reparametrizes $s$.
+
+For homogeneous degrees $D_A=I$ and $D_B=2I$, so $N(s)=(1-q)A+qB/2$ with $q=2s/(1+s)$: the diag
+normalization at a reparametrized weight. Its additive reference weights the layer gaps by the layer
+masses $m_A=\mathrm{tr}\,D_A$ and $m_B=\mathrm{tr}\,D_B$,
+\begin{equation}
+\ell_N(s)=\frac{(1-s)\,m_A\,\lambda_2(N_A)+s\,m_B\,\lambda_2(N_B)}{(1-s)\,m_A+s\,m_B},
+\end{equation}
+with $N_A=N(0)=D_A^{-1/2}AD_A^{-1/2}$ and $N_B=N(1)$, and we define
+$R_N(s)=\lambda_2(N(s))/\ell_N(s)-1$ and $\zeta_N(s)=\lambda_2(N(s))/\max[\lambda_2(N_A),\lambda_2(N_B)]-1$.
+For homogeneous degrees both reduce to the diag quantities at weight $q$, so their suprema equal
+$\sup R$ and $\sup\zeta_{\rm diag}$ of the main text. When $D_A\propto D_B$, $D(s)\propto D_A$ and $N(s)$ is
+a convex combination of $N_A$ and $N_B$ with a common zero mode, so $R_N\ge0$ by the argument of
+Sec.~\ref{sec:model}. Otherwise $R_N\ge0$ is not guaranteed, and we report $\min_sR_N$. The function
+$\lambda_2(N(s))$ need not be concave in $s$; we take suprema on $41$ equally spaced values of $s$,
+refined by a bounded search around the largest, and record the number of local maxima on the grid.
+The Fiedler vectors of the degree-normalized layers $N_A$ and $N_B$, mapped back by $D^{-1/2}$, are
+those screened in Fig.~\ref{fig:hetero}(a).
+
+\raggedright
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,100 @@
+{
+  "n_nodes": 338,
+  "n_edges": 2179,
+  "n_triangles": 796,
+  "components_pairwise": 1,
+  "components_triadic": 1,
+  "sign_table_mean_norm": {
+    "A+B+": 118,
+    "A+B-": 24,
+    "A-B+": 1,
+    "A-B-": 195,
+    "agree_fraction": 0.9260355029585798
+  },
+  "sign_table_random_walk": {
+    "A+B+": 119,
+    "A+B-": 17,
+    "A-B+": 1,
+    "A-B-": 201,
+    "agree_fraction": 0.9467455621301775
+  },
+  "splits": {
+    "v2_A": {
+      "sizes": [
+        142,
+        196
+      ],
+      "participation_number": 157.7178381198391,
+      "modularity_in_pairwise": 0.42620977788523734,
+      "modularity_in_triadic": 0.4407366256183206
+    },
+    "v2_B": {
+      "sizes": [
+        119,
+        219
+      ],
+      "participation_number": 107.65747186087121,
+      "modularity_in_pairwise": 0.4224757115618841,
+      "modularity_in_triadic": 0.44916233877371226
+    },
+    "rw_v2_A": {
+      "sizes": [
+        136,
+        202
+      ],
+      "participation_number": 171.34336266997252,
+      "modularity_in_pairwise": 0.4405934995085342,
+      "modularity_in_triadic": 0.4558049880895264
+    },
+    "rw_v2_B": {
+      "sizes": [
+        120,
+        218
+      ],
+      "participation_number": 101.68158776197959,
+      "modularity_in_pairwise": 0.42569461805405645,
+      "modularity_in_triadic": 0.4518751630851073
+    }
+  },
+  "louvain_pairwise": {
+    "n_communities": 7,
+    "sizes": [
+      69,
+      60,
+      55,
+      54,
+      39,
+      38,
+      23
+    ],
+    "modularity": 0.7156969579664539
+  },
+  "louvain_triadic": {
+    "n_communities": 16,
+    "sizes": [
+      37,
+      36,
+      30,
+      29,
+      29,
+      24,
+      23,
+      19,
+      19,
+      19,
+      17,
+      15
+    ],
+    "modularity": 0.8277014609619847
+  },
+  "nmi_louvain_pairwise_vs_triadic": 0.7184805854233646,
+  "nmi_sign_v2A_vs_louvain_pairwise": 0.45879918904802114,
+  "nmi_sign_v2B_vs_louvain_triadic": 0.3672720769990641,
+  "nmi_sign_v2A_vs_sign_v2B": 0.6610507644013179,
+  "time_key": "timestamp",
+  "node_attribute_keys": [],
+  "times_by_sign_v2A": {},
+  "times_by_sign_v2B": {},
+  "times_by_louvain_pairwise": {},
+  "times_by_louvain_triadic": {}
+}

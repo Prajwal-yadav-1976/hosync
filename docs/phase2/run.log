@@ -1,0 +1,22 @@
+senate-bills False 1 ok
+senate-bills False 3 ok
+senate-bills True 1 ok
+senate-bills True 3 ok
+house-bills False 1 ok
+house-bills False 3 ok
+house-bills True 1 ok
+house-bills True 3 ok
+tags-math-sx False 1 ok
+tags-math-sx False 3 ok
+tags-math-sx True 1 ok
+tags-math-sx True 3 ok
+cs-cocitations False 1 ok
+cs-cocitations False 3 ok
+cs-cocitations True 1 ok
+cs-cocitations True 3 ok
+[first null run stopped here: a rewired sample had a disconnected layer (ZeroDivisionError); nulls rerun below under the 2026-11-29 amendment in PREREGISTRATION.md]
+senate-bills triadic disconnected 0 failed 0
+senate-bills both disconnected 0 failed 0
+house-bills triadic disconnected 0 failed 0
+house-bills both disconnected 1 failed 0
+tags-math-sx triadic disconnected 0 failed 0

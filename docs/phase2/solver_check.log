@@ -1,0 +1,14 @@
+null connected: True True
+-- observed
+hybrid           32.8s  fallbacks 31
+shift_invert     32.8s  fallbacks 0
+lanczos          43.4s  fallbacks 0
+hybrid R_sup=0.0799244309  zeta_sup_mean=0.028590049  zeta_sup_diag=0  N_R_sup=0.0218294439  N_zeta_sup=0  sin2_A_B=0.99990923
+shift_invert R_sup=0.0799244309  zeta_sup_mean=0.028590049  zeta_sup_diag=0  N_R_sup=0.0218294439  N_zeta_sup=0  sin2_A_B=0.99990923
+lanczos R_sup=0.0799244309  zeta_sup_mean=0.0285900492  zeta_sup_diag=0  N_R_sup=0.0218294439  N_zeta_sup=0  sin2_A_B=0.99990923
+-- both null sample 0
+hybrid           39.1s  fallbacks 28
+shift_invert     31.8s  fallbacks 0
+lanczos       exceeded 300s
+hybrid R_sup=0.0507876596  zeta_sup_mean=0.00353578087  zeta_sup_diag=0.0318696496  N_R_sup=0.0839150991  N_zeta_sup=0.0353189254  sin2_A_B=0.999731789
+shift_invert R_sup=0.0507876596  zeta_sup_mean=0.00353578087  zeta_sup_diag=0.0318696496  N_R_sup=0.0839150991  N_zeta_sup=0.0353189254  sin2_A_B=0.999731789

@@ -1,0 +1,28 @@
+\begin{table*}
+\caption{The empirical hypergraphs; the last four, below the line, were added under the pre-registration of Sec.~\ref{sec:empirical}. Main row: unweighted core in which every node lies in at least three triangles. $N$, mean pairwise and triadic degrees, $\sin^2\theta$ between the Fiedler vectors of $A$ and $B$, and the screen of Sec.~\ref{sec:hetero} on the mean-normalized layers (peripheral: participation number below 10 or degree mass below 0.5; otherwise aligned, partial or misaligned by $\sin^2\theta$). Suprema over $s$ of $R$ and of $\zeta$ under the mean and diag normalizations and under $N(s)$, Eq.~\eqref{eq:rw}. Last three columns: of the four settings (unweighted or weighted, common component or core), the number in which $\sup_s\zeta>0$ under both normalizations on a peripheral (per.) or a non-peripheral (ext.) Fiedler pair, and the number in which $\sup_s\zeta_N>0$ on a non-peripheral pair of the degree-normalized layers (ext.$_N$). $^{a}$No core with $k_2\ge3$; common connected component. $^{b}$Every hyperedge occurs once, so the weighted settings coincide with the unweighted ones.}
+\label{tab:empirical}
+\begin{ruledtabular}
+\begin{tabular}{lrrrrlrrrrrrr}
+Dataset & $N$ & $\avg{k_1}$ & $\avg{k_2}$ & $\sin^2\theta$ & screen & $\sup_sR$ & $\sup_s\zeta$ mean & $\sup_s\zeta$ diag & $\sup_s\zeta_N$ & per. & ext. & ext.$_N$\\
+\hline
+Primary school & 242 & 64.0 & 57.0 & 0.29 & peripheral & 0.091 & 0.000 & 0.000 & 0.000 & 0 & 0 & 2\\
+High school & 290 & 34.2 & 21.2 & 0.04 & aligned & 0.057 & 0.000 & 0.000 & 0.000 & 1 & 0 & 2\\
+Hospital ward & 61 & 30.0 & 31.6 & 0.99 & peripheral & 0.374 & 0.112 & 0.000 & 0.000 & 1 & 0 & 0\\
+Workplace 2013$^{a}$ & 54 & 13.3 & 2.4 & 0.70 & misaligned & 0.553 & 0.033 & 0.000 & 0.000 & 0 & 1 & 1\\
+Workplace 2015 & 172 & 36.3 & 12.3 & 0.72 & peripheral & 0.177 & 0.110 & 0.013 & 0.000 & 2 & 1 & 2\\
+Conference (SFHH) & 341 & 42.9 & 15.8 & 0.30 & peripheral & 0.236 & 0.000 & 0.059 & 0.000 & 2 & 0 & 0\\
+Conference (HT09) & 83 & 36.1 & 10.0 & 1.00 & peripheral & 0.719 & 0.598 & 0.024 & 0.000 & 2 & 0 & 0\\
+Science gallery & 218 & 14.0 & 9.0 & 0.68 & misaligned & 0.447 & 0.277 & 0.053 & 0.000 & 0 & 3 & 2\\
+Village & 10 & 6.2 & 4.5 & 0.33 & peripheral & 0.138 & 0.067 & 0.000 & 0.000 & 0 & 0 & 0\\
+Email (Enron) & 83 & 12.5 & 9.4 & 0.74 & peripheral & 0.185 & 0.155 & 0.041 & 0.000 & 3 & 0 & 1\\
+Email (EU) & 609 & 36.0 & 23.1 & 1.00 & peripheral & 1.116 & 0.162 & 0.597 & 0.000 & 4 & 0 & 0\\
+House committees & \multicolumn{12}{l}{no node in both a size-2 and a size-3 hyperedge}\\
+Senate committees & \multicolumn{12}{l}{no node in both a size-2 and a size-3 hyperedge}\\
+\hline
+Senate bills & 280 & 23.3 & 32.1 & 1.00 & peripheral & 0.288 & 0.004 & 0.032 & 0.010 & 1 & 0 & 2\\
+House bills & 1046 & 12.7 & 11.1 & 0.98 & peripheral & 0.989 & 0.000 & 0.054 & 0.086 & 2 & 0 & 3\\
+Math tags & 1401 & 35.8 & 136.1 & 1.00 & peripheral & 0.080 & 0.029 & 0.000 & 0.000 & 0 & 0 & 0\\
+CS co-citations$^{b}$ & 2605 & 20.9 & 16.7 & 0.56 & peripheral & 0.379 & 0.230 & 0.126 & 0.043 & 4 & 0 & 0\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}

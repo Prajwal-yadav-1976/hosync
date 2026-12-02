@@ -1,0 +1,9 @@
+space,rank,R_sup,zeta_sup_mean,zeta_sup_diag
+exact,217,0.447168,0.276959,0.0534937
+sign_cells,2,11.6218,8.88173,8.88173
+fiedler_pair,2,0.884647,0.66734,0.223816
+weighted_cells,6,0.658971,0.476534,0.142897
+weighted_cells_v23,12,0.473923,0.299604,0.0616668
+louvain_pairwise,6,1.86907,1.61573,1.06446
+louvain_joint,19,0.73034,0.483084,0.303104
+low_modes_uncut,4,0.512865,0.34689,0.089828

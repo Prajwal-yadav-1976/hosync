@@ -1,0 +1,6 @@
+prediction,verdict,value,n
+P1,inconclusive,,0
+P2,inconclusive,,0
+P3,not applicable,0,4
+P4,exploratory,0,16
+P5,passed,,4

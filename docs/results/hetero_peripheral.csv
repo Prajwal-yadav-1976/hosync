@@ -1,0 +1,13 @@
+spec,coupling,N,instances,frac_peripheral_mean,frac_peripheral_N
+hom,comono,996,168,0,0
+hom,comono,2004,168,0,0
+uni2,comono,996,168,0,0
+uni2,comono,2004,168,0,0
+poi,comono,996,168,0.619048,0
+poi,comono,2004,168,0.666667,0
+nb0.5,comono,996,168,0.714286,0
+nb0.5,comono,2004,168,0.72619,0
+nb1.0,comono,996,168,0.755952,0.190476
+nb1.0,comono,2004,168,0.755952,0.27381
+nb1.0,indep,996,168,0.75,0.136905
+nb1.0,indep,2004,168,0.761905,0.244048
